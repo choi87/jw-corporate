@@ -16,6 +16,7 @@ import '../../../styles/talkmate-referral.css';
       <p id="referral-invalid" role="status">카카오톡에서 받은 추천 링크를 다시 열어 주세요.</p>
       <section id="referral-actions" class="panel" hidden>
         <p>톡메이트를 처음 설치하고 앱을 열면 <strong>5P</strong>를 드립니다.</p>
+        <p>추천인 코드 <strong id="referral-code"></strong></p>
         <a id="referral-download" class="button primary"
            href="https://github.com/choi87/jw-corporate/releases/latest/download/talkmate-android.apk">APK 다운로드</a>
         <p id="download-help">다운로드가 시작되지 않으면 위 버튼을 눌러 주세요.</p>
@@ -32,6 +33,7 @@ import '../../../styles/talkmate-referral.css';
       const actions = document.getElementById('referral-actions')!;
       const invalid = document.getElementById('referral-invalid')!;
       if (valid) {
+        document.getElementById('referral-code')!.textContent = ref[0];
         const open = document.getElementById('referral-open') as HTMLAnchorElement;
         open.href = '/talkmate/referral/open/?' + new URLSearchParams({ref:ref[0],mission:mission[0]});
       }
