@@ -1,5 +1,5 @@
 ---
-import '../../../styles/global.css';
+import '../../../styles/talkmate-referral.css';
 ---
 <html lang="ko">
   <head>
@@ -9,12 +9,15 @@ import '../../../styles/global.css';
     <meta name="referrer" content="no-referrer" />
     <title>톡메이트에서 추천 연결</title>
   </head>
-  <body class="min-h-screen bg-[#171923] text-white">
-    <main class="mx-auto grid max-w-xl gap-6 p-6 sm:p-10">
-      <h1 class="text-3xl font-black">톡메이트에서 추천 연결</h1>
-      <p>앱이 열리지 않으면 최신 APK를 설치한 뒤 다시 시도해 주세요. 카카오톡 안에서 열었다면 기본 브라우저에서 다운로드 페이지를 열어 주세요.</p>
-      <a id="back-to-download" class="font-bold text-violet-300" href="/talkmate/referral/">다운로드 페이지로 돌아가기</a>
-      <a id="try-open" class="rounded-lg bg-violet-300 px-5 py-3 font-bold text-[#26124e]" hidden>톡메이트 열기</a>
+  <body>
+    <main>
+      <p class="brand">톡메이트</p>
+      <h1>톡메이트에서 추천 연결</h1>
+      <section class="panel">
+        <p>앱이 열리지 않으면 설치 여부를 확인해 주세요. 카카오톡에서 보고 있다면 기본 브라우저에서 이 페이지를 열어 보세요.</p>
+        <a id="try-open" class="button primary" hidden>톡메이트 열기</a>
+        <a id="back-to-download" class="button" href="/talkmate/referral/">다운로드 페이지로 돌아가기</a>
+      </section>
     </main>
     <script>
       const params = new URLSearchParams(location.search);
