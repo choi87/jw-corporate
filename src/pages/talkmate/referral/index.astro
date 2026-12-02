@@ -1,0 +1,41 @@
+---
+import '../../../styles/global.css';
+---
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>톡메이트 추천 다운로드</title>
+  </head>
+  <body class="min-h-screen bg-[#171923] text-white">
+    <main class="mx-auto grid max-w-xl gap-6 p-6 sm:p-10">
+      <h1 class="text-3xl font-black">톡메이트 추천 다운로드</h1>
+      <p>추천 링크로 처음 설치하고 앱을 열면 홍보자에게 1P가 지급됩니다.</p>
+      <p id="referral-invalid" role="status" hidden>추천 링크를 확인해 주세요.</p>
+      <section id="referral-actions" class="grid gap-4 rounded-xl bg-[#252638] p-5" hidden>
+        <a class="rounded-lg bg-violet-300 px-5 py-3 font-bold text-[#26124e]"
+           href="https://github.com/choi87/jw-corporate/releases/latest/download/talkmate-android.apk">파일 다운로드</a>
+        <p>APK 설치가 끝나면 이 페이지로 돌아와 아래 버튼으로 앱을 열어 주세요. 추천 코드가 자동으로 전달됩니다.</p>
+        <a id="referral-open" class="rounded-lg border border-violet-300 px-5 py-3 font-bold">설치 후 앱 열기</a>
+      </section>
+    </main>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const ref = params.getAll('ref');
+      const mission = params.getAll('mission');
+      const valid = ref.length === 1 && /^[A-Z0-9]{3,19}$/.test(ref[0]) &&
+        mission.length === 1 && /^[a-f0-9]{64}$/.test(mission[0]);
+      const actions = document.getElementById('referral-actions')!;
+      const invalid = document.getElementById('referral-invalid')!;
+      if (valid) {
+        const open = document.getElementById('referral-open') as HTMLAnchorElement;
+        open.href = '/talkmate/referral/open/?' + new URLSearchParams({ref:ref[0],mission:mission[0]});
+      }
+      actions.hidden = !valid;
+      invalid.hidden = valid;
+    </script>
+    <style>[hidden]{display:none!important}</style>
+  </body>
+</html>
