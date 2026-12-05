@@ -36,9 +36,28 @@ const features = [
         </div>
         <figure class="preview">
           <div class="phone">
-            <img src="/resale-price-search/media/signup.png" alt="JW 리셀 알람 안드로이드 회원가입 화면" width="1080" height="2400" fetchpriority="high" />
+            <div class="signal-screen">
+              <div class="signal-header">
+                <img src="/resale-price-search/media/sneaker-icon.svg" alt="" width="32" height="32" />
+                <strong>JW 리셀 알람</strong>
+              </div>
+              <h2>상품 신호</h2>
+              <article class="signal-card">
+                <div class="signal-meta"><span>새 상품 신호</span><span>방금 전</span></div>
+                <div class="signal-product">
+                  <span aria-hidden="true">👟</span>
+                  <h3>뉴발란스 2002R<br /><small>그레이 · 270 mm</small></h3>
+                </div>
+                <dl>
+                  <div><dt>해외 구매 예상가</dt><dd>₩108,000</dd></div>
+                  <div><dt>국내 시세</dt><dd>₩149,000</dd></div>
+                </dl>
+                <p class="signal-difference"><span>예상 차액</span><strong>+₩41,000</strong></p>
+              </article>
+              <p class="signal-note">구매 예상가에 환율·배송비 반영</p>
+            </div>
           </div>
-          <figcaption>실제 앱 회원가입 화면</figcaption>
+          <figcaption>상품 신호 수신 예시</figcaption>
         </figure>
       </section>
       <div class="details">
@@ -85,7 +104,23 @@ const features = [
   .availability { margin-top:13px;font-size:.9rem;line-height:1.6; }
   .preview { min-width:0;display:grid;justify-items:center;gap:13px;padding:23px 16px 16px;border-radius:30px;background:radial-gradient(ellipse at 50% 32%,#784b6d 1%,#4b304a 55%,#302033 100%); }
   .phone { width:min(100%,248px);padding:6px;border:2px solid #c58da9;border-radius:29px;background:#181119;box-shadow:0 18px 35px #1b0e1bbb; }
-  .phone img { width:100%;height:auto;display:block;border-radius:21px; }
+  .signal-screen { min-height:390px;display:grid;align-content:center;gap:14px;padding:15px 12px;border-radius:21px;background:linear-gradient(155deg,#382439,#1e1623 60%);color:#fff5fb; }
+  .signal-header { display:flex;align-items:center;gap:8px;font-size:.8rem; }
+  .signal-header img { border-radius:8px; }
+  .signal-screen h2 { color:inherit;font-size:1.5rem;line-height:1.2; }
+  .signal-card { padding:12px;border:1px solid #71546d;border-radius:16px;background:#2f2234; }
+  .signal-meta,.signal-card dl div,.signal-difference { display:flex;justify-content:space-between;align-items:center;gap:6px; }
+  .signal-meta { color:#e6bbdc;font-size:.68rem; }
+  .signal-meta span:first-child { padding:3px 7px;border-radius:20px;background:#523654; }
+  .signal-product { display:flex;align-items:center;gap:8px;margin-block:12px; }
+  .signal-product > span { display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:10px;background:#553b59;font-size:1.3rem; }
+  .signal-product h3 { color:inherit;font-size:.84rem;line-height:1.45; }
+  .signal-product small,.signal-card dt,.signal-note { color:#e3ccdd;font-size:.7rem; }
+  .signal-card dl { display:grid;gap:6px;margin:0; }
+  .signal-card dd { margin:0;font-size:.74rem;font-variant-numeric:tabular-nums; }
+  .signal-difference { margin-top:10px;padding-top:9px;border-top:1px solid #71546d;color:#c6f6db;font-size:.76rem; }
+  .signal-difference strong { font-size:1rem; }
+  .signal-note { text-align:center; }
   figcaption { color:#f4d9e9;font-size:.85rem; }
   .details { color:#2c182b;background:#fff1eb; }
   .features,.installation { padding-block:clamp(40px,6vw,68px); }
