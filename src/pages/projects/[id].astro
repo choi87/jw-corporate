@@ -136,6 +136,7 @@ const [firstTitle, firstBody, secondTitle, secondBody] = details[project.id] ?? 
     eyebrow={t(project.businessArea)}
     title={t(project.name)}
     subtitle={t(project.description)}
+    accent={isTrading ? 'trading' : undefined}
     theme={isCompanion || isResale || isTrading ? 'companion' : project.id === 'holdem-trainer' ? 'holdem' : undefined}
     illustration={project.id === 'ai-reply-scheduler' ? '/images/ai-reply-messenger.webp' : undefined}
     backLink={backSection ? { href: href(`/projects/#${backSection}`), label: t("← 프로젝트 목록") } : undefined}

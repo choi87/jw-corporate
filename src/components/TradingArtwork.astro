@@ -26,18 +26,25 @@ const candles = [
   </div>
 </div>
 <style is:inline>
+  section[data-accent="trading"] { background: #16392e; }
+  section[data-accent="trading"] .text-violet-800 { color: #b9e5d5; }
+  section[data-accent="trading"] h1 { color: #f7fcf9; }
+  section[data-accent="trading"] .text-ink { color: #e1eee8; }
+  section[data-accent="trading"] .companion-art { background: radial-gradient(ellipse at 58% 50%, #61a58f90, transparent 68%); }
+  section[data-accent="trading"] a[href="/trading-automation/"] { color: #16392e; background-color: #c8ebdc; }
+  section[data-accent="trading"] a[href="/trading-automation/"]:hover { background-color: #e3f5ec; }
   .trading-illustration { padding: 2.5rem 1.2rem 3rem; }
-  .trading-illustration .terminal { transform: perspective(920px) rotateY(-10deg) rotateX(5deg); overflow: hidden; border: 1px solid #c4ade9; border-radius: 1.15rem; background: #f8f0ff; box-shadow: 0 32px 55px #765a9440; }
-  .trading-illustration .top { display: flex; align-items: center; gap: .35rem; padding: .9rem 1rem; border-bottom: 1px solid #cbb8e8; }
-  .trading-illustration .top i { width: .45rem; height: .45rem; border-radius: 50%; background: #a48bc8; }
-  .trading-illustration .top span { margin-inline-start: auto; width: 24%; height: .4rem; border-radius: .4rem; background: #dbcaee; }
+  .trading-illustration .terminal { transform: perspective(920px) rotateY(-10deg) rotateX(5deg); overflow: hidden; border: 1px solid #78aa99; border-radius: 1.15rem; background: #244c40; box-shadow: 0 32px 55px #0b221a70; }
+  .trading-illustration .top { display: flex; align-items: center; gap: .35rem; padding: .9rem 1rem; border-bottom: 1px solid #477968; }
+  .trading-illustration .top i { width: .45rem; height: .45rem; border-radius: 50%; background: #9bd2c0; }
+  .trading-illustration .top span { margin-inline-start: auto; width: 24%; height: .4rem; border-radius: .4rem; background: #5b9885; }
   .trading-illustration .terminal-body { display: grid; grid-template-columns: 1fr 22%; gap: .7rem; min-width: 15rem; padding: 1rem; }
-  .trading-illustration .chart { position: relative; min-height: 12rem; border-radius: .55rem; background: repeating-linear-gradient(to top,#e3d4f4 0 1px,transparent 1px 25%), #efe4fb; overflow: hidden; }
+  .trading-illustration .chart { position: relative; min-height: 12rem; border-radius: .55rem; background: repeating-linear-gradient(to top,#477768 0 1px,transparent 1px 25%), #2f5b4d; overflow: hidden; }
   .trading-illustration .candles { position: absolute; inset: 12% 5%; display: flex; gap: 4%; align-items: end; }
-  .trading-illustration .candles i { position: relative; flex: 1; align-self: end; bottom: calc(var(--level) - 12%); height: calc(var(--candle-height) * .55); background: #398899; border-radius: .15rem; color: #398899; }
+  .trading-illustration .candles i { position: relative; flex: 1; align-self: end; bottom: calc(var(--level) - 12%); height: calc(var(--candle-height) * .55); background: #83c9b0; border-radius: .15rem; color: #83c9b0; }
   .trading-illustration .candles i::before { content: ""; position: absolute; width: 1px; left: 50%; top: -.42rem; bottom: -.45rem; background: currentColor; }
-  .trading-illustration .candles .down { color: #aa649d; background: currentColor; }
-  .trading-illustration .order-book { border-radius: .55rem; background: #efe4fb; padding: .8rem .42rem; display: grid; align-content: space-around; }
-  .trading-illustration .order-book i { height: .43rem; width: var(--bar-width); background: #64a6a8; border-radius: .3rem; }
-  .trading-illustration .order-book .down { background: #c489be; }
+  .trading-illustration .candles .down { color: #d7938a; background: currentColor; }
+  .trading-illustration .order-book { border-radius: .55rem; background: #2f5b4d; padding: .8rem .42rem; display: grid; align-content: space-around; }
+  .trading-illustration .order-book i { height: .43rem; width: var(--bar-width); background: #8ac5b3; border-radius: .3rem; }
+  .trading-illustration .order-book .down { background: #c98e85; }
 </style>
