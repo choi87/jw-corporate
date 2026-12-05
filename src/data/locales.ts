@@ -20,6 +20,7 @@ const messages: Record<string, readonly string[]> = {
   "AI 비서 소개 사이트": ["Explore AI Companion (Korean)", "访问 AI 助手介绍站点（韩语）", "前往 AI 助理介紹網站（韓語）", "เว็บไซต์แนะนำผู้ช่วย AI (ภาษาเกาหลี)", "AIアシスタント紹介サイト（韓国語）"],
   "홀덤 트레이너 소개": ["Explore Hold’em Trainer", "了解德州扑克训练器", "了解德州撲克訓練器", "รู้จักโฮลเด็มเทรนเนอร์", "ホールデムトレーナーの紹介"],
   "톡메이트 다운로드": ["Download Talkmate", "下载 Talkmate", "下載 Talkmate", "ดาวน์โหลด Talkmate", "Talkmateをダウンロード"],
+  "안드로이드 정보알림 앱": ["Android alerts app", "Android 资讯提醒应用", "Android 資訊提醒應用程式", "แอปแจ้งเตือนสำหรับ Android", "Android情報通知アプリ"],
   "JW 리셀 알람 다운로드": ["Download JW Resale Alerts", "下载 JW 转售提醒", "下載 JW 轉售提醒", "ดาวน์โหลด JW Resale Alerts", "JWリセール通知をダウンロード"],
   "안드로이드 상품 알림": ["Product alerts for Android", "安卓商品提醒", "Android 商品提醒", "การแจ้งเตือนสินค้าบน Android", "Androidの商品通知"],
   "해외 리셀 중개사이트의 상품 가격을 비교하고, 환율과 배송비를 반영한 구매 비용을 확인합니다.": ["Compare prices across overseas resale marketplaces and see purchase costs with exchange rates and shipping included.", "比较海外转售平台价格，查看计入汇率和运费后的购买成本。", "比較海外轉售平台價格，查看計入匯率及運費的購買成本。", "เปรียบเทียบราคาบนตลาดรีเซลต่างประเทศและดูต้นทุนรวมอัตราแลกเปลี่ยนกับค่าจัดส่ง", "海外リセールサイトの価格を比較し、為替と送料を含めた購入費用を確認できます。"],
