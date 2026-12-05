@@ -34,8 +34,8 @@ export const projects: Project[] = [
   },
   {
     id: 'trading-automation',
-    name: '주식·코인 자동매매 시스템',
-    description: '주식과 가상자산의 시세를 분석하고, 사전에 설정한 전략과 조건에 따라 주문을 자동화하는 시스템입니다.',
+    name: '주식.코인 정보알람',
+    description: '주식과 가상자산의 시세를 분석하고, 사전에 설정한 전략과 조건 및 투자정보를 알려드립니다.',
     businessArea: 'Software & Applications',
     status: 'completed',
     image: '',
