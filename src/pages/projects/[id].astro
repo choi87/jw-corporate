@@ -136,7 +136,7 @@ const [firstTitle, firstBody, secondTitle, secondBody] = details[project.id] ?? 
     eyebrow={t(project.businessArea)}
     title={t(project.name)}
     subtitle={t(project.description)}
-    accent={isTrading ? 'trading' : undefined}
+    accent={isTrading ? 'trading' : isResale ? 'resale' : undefined}
     theme={isCompanion || isResale || isTrading ? 'companion' : project.id === 'holdem-trainer' ? 'holdem' : undefined}
     illustration={project.id === 'ai-reply-scheduler' ? '/images/ai-reply-messenger.webp' : undefined}
     backLink={backSection ? { href: href(`/projects/#${backSection}`), label: t("← 프로젝트 목록") } : undefined}
@@ -168,7 +168,7 @@ const [firstTitle, firstBody, secondTitle, secondBody] = details[project.id] ?? 
         </a>
       )}
       {isResale && (
-        <a href="/resale-price-search/" class="mt-8 inline-flex items-center gap-3 rounded-lg bg-violet-700 px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-violet-800">
+        <a href="/resale-price-search/" class="resale-download mt-8 inline-flex items-center gap-3 rounded-lg px-6 py-3.5 text-sm font-extrabold transition">
           {t("JW 리셀 알람 다운로드")} <span aria-hidden="true">→</span>
         </a>
       )}
