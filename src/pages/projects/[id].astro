@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HoldemArtwork from '../../components/HoldemArtwork.astro';
 import PageHero from '../../components/PageHero.astro';
+import TradingArtwork from '../../components/TradingArtwork.astro';
 import { publicProjects, statusLabel, type Project } from '../../data/projects';
 import { pageLocale } from '../../data/locales';
 const { t, href } = pageLocale(Astro.url.pathname);
@@ -21,10 +22,10 @@ const details: Record<string, string[]> = {
     t("폴드·콜·레이즈 등 선택지의 기대값(EV)을 비교하고 풀이를 확인합니다.")
   ],
   "trading-automation": [
-    t("시장 조건 분석"),
-    t("주식과 가상자산의 시세를 분석해 사용자가 정한 진입 조건을 확인합니다."),
-    t("전략과 주문 관리"),
-    t("진입·청산 조건, 손절·익절 기준, 주문 설정을 전략별로 관리합니다.")
+    t("실시간 시세와 전략 조건"),
+    t("주식과 코인의 차트·호가·체결을 확인하고, 관심 종목과 진입 조건을 전략별로 관리합니다."),
+    t("주문 관리와 체결 기록"),
+    t("모의·실전 환경을 분리하고, 진입·청산 조건과 손절·익절 기준을 설정합니다. 확인된 체결은 모바일 앱에서 알림으로 받을 수 있습니다.")
   ],
   "resale-price-search": [
     t("해외 상품 시세 검색"),
@@ -80,7 +81,8 @@ interface Props { project: Project }
 const { project } = Astro.props;
 const isCompanion = project.id === 'ai-companion';
 const isResale = project.id === 'resale-price-search';
-const backSection = project.id === 'holdem-trainer' ? 'software' : project.id === 'ai-reply-scheduler' || isCompanion ? 'automation' : isResale ? 'commerce' : undefined;
+const isTrading = project.id === 'trading-automation';
+const backSection = project.id === 'holdem-trainer' || isTrading ? 'software' : project.id === 'ai-reply-scheduler' || isCompanion ? 'automation' : isResale ? 'commerce' : undefined;
 const [firstTitle, firstBody, secondTitle, secondBody] = details[project.id] ?? [];
 ---
 <BaseLayout title={t(project.name)} description={t(project.description)}>
@@ -134,7 +136,7 @@ const [firstTitle, firstBody, secondTitle, secondBody] = details[project.id] ?? 
     eyebrow={t(project.businessArea)}
     title={t(project.name)}
     subtitle={t(project.description)}
-    theme={isCompanion || isResale ? 'companion' : project.id === 'holdem-trainer' ? 'holdem' : undefined}
+    theme={isCompanion || isResale || isTrading ? 'companion' : project.id === 'holdem-trainer' ? 'holdem' : undefined}
     illustration={project.id === 'ai-reply-scheduler' ? '/images/ai-reply-messenger.webp' : undefined}
     backLink={backSection ? { href: href(`/projects/#${backSection}`), label: t("← 프로젝트 목록") } : undefined}
   >
@@ -151,8 +153,14 @@ const [firstTitle, firstBody, secondTitle, secondBody] = details[project.id] ?? 
           </div>
         </div>
       )}
+      {isTrading && <TradingArtwork />}
     </Fragment>
     <Fragment slot="actions">
+      {isTrading && (
+        <a href="/trading-automation/" class="mt-8 inline-flex items-center rounded-lg bg-violet-700 px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-violet-800">
+          {t("안드로이드 체결 알림 앱")}
+        </a>
+      )}
       {isCompanion && (
         <a href="/ai-companion/" class="mt-8 inline-flex items-center gap-3 rounded-lg bg-violet-700 px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-violet-800">
           {t("AI 비서 소개 사이트")} <span aria-hidden="true">→</span>

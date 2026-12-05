@@ -1,0 +1,142 @@
+---
+const downloadUrl = '/downloads/hts-trade-alerts-1.2.0.apk';
+const version = '1.2.0';
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#16392e" />
+    <meta name="description" content="HTS에서 확인된 체결을 안드로이드에서 받아보세요. 종목, 매수·매도, 체결 가격과 시간을 확인할 수 있습니다." />
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAAiUlEQVR4nO3SvQmAMBQA4UzhGPaO61ju4QAKNoJCkvdfHNwAX3Ft2dZStXQBIECAAGULAAECZNVx7nclQA+lBOhNyQd9NWkgGcUFpKEYg/QUM5AVxQD0S9FoVCBzihzkRJGAXClzoADKKMjjXDkoktIHBVPmQAGUUVAYpQ9KCRAgQICyAwQIkHcXe/w62tCuN00AAAAASUVORK5CYII=" />
+    <title>체결 알림 · 안드로이드 다운로드</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">본문 바로가기</a>
+    <header class="app-header">
+      <div class="shell header-inner">
+        <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>체결 알림</a>
+        <a class="header-link" href="#install">설치 방법</a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="shell hero-inner">
+          <div class="hero-copy">
+            <p class="label">안드로이드 체결 알림</p>
+            <h1>체결 소식,<br />휴대폰으로.</h1>
+            <p class="intro">HTS에서 확인된 매수·매도 체결을 휴대폰에서 받아보세요. 알림을 누르면 종목, 체결 가격과 발생 시각이 열립니다.</p>
+            <a class="download" href={downloadUrl} download="hts-trade-alerts-1.2.0.apk">안드로이드 APK 다운로드</a>
+            <p class="version">v{version} · Android 8.0 이상 · 직접 설치용</p>
+          </div>
+          <figure class="demo">
+            <div class="phone" aria-hidden="true">
+              <div class="phone-screen">
+                <div class="sensor"></div>
+                <div class="phone-title">체결 알림<span></span></div>
+                <div class="phone-status"><i></i> 알림 수신 중</div>
+                <div class="notice">
+                  <div class="notice-title">매수 체결 <span>10:24:31</span></div>
+                  <div class="notice-symbol">예시 종목 <small>000000</small></div>
+                  <div class="notice-price">71,400<span>원</span></div>
+                </div>
+                <div class="phone-actions"><span>숨기기</span><span>로그아웃</span></div>
+              </div>
+            </div>
+            <figcaption>체결 알림 예시 화면</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="shell guide" id="install" aria-labelledby="install-title">
+        <div class="guide-head"><p class="label">시작하기</p><h2 id="install-title">설치하고 알림 받기</h2></div>
+        <ol class="steps">
+          <li><h3>APK 설치</h3><p>휴대폰에서 APK를 내려받아 열고 Android 설치 안내를 따르세요.</p></li>
+          <li><h3>회원가입 또는 로그인</h3><p>앱에서 아이디를 만들고 로그인하세요. 알림 권한을 허용하면 수신이 시작됩니다.</p></li>
+          <li><h3>체결 내용 확인</h3><p>HTS에서 발송한 체결이 도착하면 알림을 눌러 상세 정보를 확인하세요.</p></li>
+        </ol>
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">자주 묻는 질문</h2>
+          <details>
+            <summary>앱에서 직접 주문할 수 있나요?</summary>
+            <p>이 앱은 체결 알림과 상세 정보를 제공합니다. 주문은 연결된 HTS에서 관리합니다.</p>
+          </details>
+          <details>
+            <summary>로그인했는데 알림이 안 와요.</summary>
+            <p>휴대폰의 앱 알림 권한과 HTS 공통설정의 신호 자동 발송 상태를 확인하세요.</p>
+          </details>
+          <details>
+            <summary>화면을 내려도 알림을 받나요?</summary>
+            <p>앱의 숨기기를 누르면 수신이 이어집니다. Android에서 수신 서비스가 종료되면 앱을 다시 열어 주세요.</p>
+          </details>
+        </section>
+      </section>
+    </main>
+    <footer class="app-footer"><div class="shell">체결 알림 <span>Android v{version}</span></div></footer>
+  </body>
+</html>
+<style>
+  :global(html) { scroll-behavior: smooth; }
+  :global(body) { margin: 0; color: #182f24; background: #f6f6ed; font: 16px/1.65 system-ui, "Malgun Gothic", sans-serif; -webkit-font-smoothing: antialiased; }
+  :global(*) { box-sizing: border-box; }
+  :global(a:focus-visible), summary:focus-visible { outline: 3px solid #39805b; outline-offset: 5px; }
+  .shell { width: min(100% - 3rem, 71rem); margin-inline: auto; }
+  .skip { position: fixed; left: .75rem; top: .75rem; z-index: 2; background: white; color: #17382d; padding: .6rem 1rem; transform: translateY(-180%); }
+  .skip:focus { transform: translateY(0); }
+  .app-header { border-bottom: 1px solid #dce2d3; }
+  .header-inner { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand { display: inline-flex; align-items: center; gap: .65rem; color: inherit; font-weight: 800; text-decoration: none; }
+  .mark { display: inline-block; position: relative; width: 1.8rem; height: 1.8rem; border-radius: .48rem; background: #193d30; }
+  .mark::after { position: absolute; content: ""; inset: .55rem .48rem .60rem; border-left: 2px solid #dcf49c; border-bottom: 2px solid #dcf49c; transform: rotate(-42deg); }
+  .header-link { color: #315540; text-decoration-color: #9ba991; text-underline-offset: .25em; }
+  .hero { background: #16392e; color: #f7f8ed; }
+  .hero-inner { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); align-items: center; gap: 3rem; padding-block: clamp(3.6rem,7vw,6.8rem); }
+  .label { margin: 0; color: #416b50; font-size: .875rem; font-weight: 800; }
+  .hero .label { color: #d0eba0; }
+  h1,h2,h3,p { margin-top: 0; }
+  h1 { margin-block: 1.25rem 1.55rem; font-size: clamp(3rem,7.2vw,6.35rem); letter-spacing: -.085em; line-height: 1.05; font-weight: 850; }
+  .intro { max-width: 26rem; margin-bottom: 1.9rem; color: #e0ebdc; font-size: 1.065rem; word-break: keep-all; }
+  .download { display: inline-flex; justify-content: center; min-height: 3.5rem; padding: .8rem 1.45rem; border-radius: .55rem; align-items: center; background: #d9f4a1; color: #112c21; text-decoration: none; font-weight: 800; }
+  .download:hover { background: #edfbd4; }
+  .download:focus-visible { outline-color: white; }
+  .version { margin: .9rem 0 0; color: #d1dfce; font-size: .875rem; }
+  .demo { margin: 0; display: grid; justify-items: center; gap: .75rem; padding: clamp(1rem,3vw,2rem); background: #294a3c; border: 1px solid #4b6654; border-radius: 1.4rem; }
+  .phone { width: min(100%,17.5rem); padding: .44rem; border-radius: 2rem; background: #152c24; border: 1px solid #768c72; box-shadow: 0 18px 40px #0d211b77; }
+  .phone-screen { min-height: 24rem; border-radius: 1.58rem; padding: .7rem .9rem 1rem; background: #eff4e7; color: #152f23; }
+  .sensor { width: 3.25rem; height: .32rem; background: #ccd9c8; border-radius: 1rem; margin: 0 auto 1.8rem; }
+  .phone-title { display: flex; align-items: center; justify-content: space-between; font-size: 1.3rem; font-weight: 850; }
+  .phone-title span { width: .85rem; height: .85rem; border: 1px solid #7a967b; border-radius: 50%; }
+  .phone-status { display: flex; align-items: center; gap: .45rem; color: #356347; font-size: .875rem; margin-block: .5rem 1rem; }
+  .phone-status i { width: .42rem; height: .42rem; border-radius: 50%; background: #3a8754; }
+  .notice { padding: .9rem; border: 1px solid #c6d5c3; border-radius: .7rem; background: #fbfcf8; }
+  .notice-title { display: flex; justify-content: space-between; gap: .45rem; color: #336c49; font-size: .83rem; font-weight: 800; }
+  .notice-title span, .notice-symbol small { color: #536a58; font-size: .77rem; font-weight: 500; }
+  .notice-symbol { margin-block: .5rem .1rem; font-weight: 800; }
+  .notice-price { font-variant-numeric: tabular-nums; font-size: 1.85rem; font-weight: 850; }
+  .notice-price span { font-size: .9rem; margin-inline-start: .2rem; }
+  .phone-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-block-start: 1rem; }
+  .phone-actions span { text-align: center; border: 1px solid #c6d4c3; border-radius: .45rem; padding: .4rem; font-size: .875rem; }
+  figcaption { color: #e2ecda; font-size: .875rem; }
+  .guide { padding-block: clamp(3rem,7vw,6.5rem); scroll-margin-top: 1.25rem; }
+  h2 { margin: .5rem 0 1.3rem; font-size: clamp(1.65rem,3.2vw,2.7rem); letter-spacing: -.06em; line-height: 1.18; }
+  .steps { list-style: none; padding: 0; margin: 0 0 3.5rem; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+  .steps li { border-top: 3px solid #83a584; padding: 1.1rem .2rem .5rem; }
+  .steps h3 { margin-bottom: .35rem; font-size: 1.12rem; }
+  .steps p, .faq details p { margin: 0; color: #485d4c; word-break: keep-all; }
+  .faq { max-width: 48rem; }
+  .faq details { border-top: 1px solid #cfd8c8; }
+  .faq details:last-child { border-bottom: 1px solid #cfd8c8; }
+  summary { cursor: pointer; padding-block: .9rem; font-weight: 750; }
+  .faq details p { padding: 0 0 1.1rem 1.1rem; max-width: 38rem; }
+  .app-footer { border-top: 1px solid #d5ddc9; }
+  .app-footer .shell { display: flex; justify-content: space-between; gap: .75rem; padding-block: 1.4rem; font-weight: 800; }
+  .app-footer span { color: #536b55; font-size: .875rem; font-weight: 500; }
+  @media(max-width: 720px) {
+    .shell { width: min(100% - 2rem, 31rem); }
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .steps { grid-template-columns: 1fr; gap: .65rem; }
+    .demo { padding-block: 1.2rem; }
+  }
+  @media(max-width: 360px) { .download { width: 100%; padding-inline: .45rem; } }
+  @media(prefers-reduced-motion: reduce) { :global(html) { scroll-behavior: auto; } }
+</style>
