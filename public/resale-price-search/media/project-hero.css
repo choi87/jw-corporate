@@ -13,12 +13,12 @@
 }
 
 .resale-download {
-  color: #201622;
-  background: var(--resale-highlight);
+  color: #fff;
+  background: #442c44;
 }
 
-.resale-download:hover { background: #ffe1ee; }
-.resale-download:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.resale-download:hover { background: #543954; }
+.resale-download:focus-visible { outline: 2px solid #442c44; outline-offset: 4px; }
 
 .resale-art {
   position: relative;
