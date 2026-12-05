@@ -1,0 +1,60 @@
+.resale-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.55;
+}
+
+.resale-quote {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  width: min(76%, 360px);
+  padding: clamp(15px, 3vw, 34px);
+  border: 1px solid #c4a5ea;
+  border-radius: 24px;
+  transform: rotate(-8deg);
+  background: linear-gradient(135deg, #fff, #eadbfb);
+  box-shadow: 0 24px 58px #6b439a32;
+}
+
+.resale-quote-back {
+  position: absolute;
+  aspect-ratio: 1.64;
+  transform: translate(9%, -9%) rotate(13deg);
+  background: #d9c4f4;
+}
+
+.resale-check {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #6d3da4;
+  color: white;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.resale-bars { display: grid; align-content: center; gap: 7px; }
+.resale-bars span { width: 90%; height: 6px; border-radius: 5px; background: #b68bdf; }
+.resale-bars span:nth-child(2) { width: 65%; }
+.resale-bars span:nth-child(3) { width: 48%; background: #c8a9e8; }
+
+.resale-chart {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: end;
+  gap: 7px;
+  height: clamp(40px, 6vw, 80px);
+  margin-top: 8px;
+}
+
+.resale-chart i {
+  flex: 1;
+  height: var(--height);
+  border-radius: 5px 5px 1px 1px;
+  background: linear-gradient(#a16cda, #7950ab);
+}

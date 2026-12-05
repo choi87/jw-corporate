@@ -20,6 +20,10 @@ const messages: Record<string, readonly string[]> = {
   "AI 비서 소개 사이트": ["Explore AI Companion (Korean)", "访问 AI 助手介绍站点（韩语）", "前往 AI 助理介紹網站（韓語）", "เว็บไซต์แนะนำผู้ช่วย AI (ภาษาเกาหลี)", "AIアシスタント紹介サイト（韓国語）"],
   "홀덤 트레이너 소개": ["Explore Hold’em Trainer", "了解德州扑克训练器", "了解德州撲克訓練器", "รู้จักโฮลเด็มเทรนเนอร์", "ホールデムトレーナーの紹介"],
   "톡메이트 다운로드": ["Download Talkmate", "下载 Talkmate", "下載 Talkmate", "ดาวน์โหลด Talkmate", "Talkmateをダウンロード"],
+  "JW 리셀 알람 다운로드": ["Download JW Resale Alerts", "下载 JW 转售提醒", "下載 JW 轉售提醒", "ดาวน์โหลด JW Resale Alerts", "JWリセール通知をダウンロード"],
+  "안드로이드 상품 알림": ["Product alerts for Android", "安卓商品提醒", "Android 商品提醒", "การแจ้งเตือนสินค้าบน Android", "Androidの商品通知"],
+  "해외 리셀 중개사이트의 상품 가격을 비교하고, 환율과 배송비를 반영한 구매 비용을 확인합니다.": ["Compare prices across overseas resale marketplaces and see purchase costs with exchange rates and shipping included.", "比较海外转售平台价格，查看计入汇率和运费后的购买成本。", "比較海外轉售平台價格，查看計入匯率及運費的購買成本。", "เปรียบเทียบราคาบนตลาดรีเซลต่างประเทศและดูต้นทุนรวมอัตราแลกเปลี่ยนกับค่าจัดส่ง", "海外リセールサイトの価格を比較し、為替と送料を含めた購入費用を確認できます。"],
+  "JW 리셀 알람에서 상품명, 구매 링크와 가격을 확인합니다. 시세 정보가 있는 상품은 플랫폼별 시세와 통관 방식별 예상손익도 볼 수 있습니다.": ["See the product name, purchase link, and price in JW Resale Alerts. When market data is available, check prices by platform and estimated margins by customs clearance type.", "在 JW 转售提醒中查看商品名称、购买链接和价格。若有行情数据，还可查看各平台行情和不同清关方式的预估盈亏。", "在 JW 轉售提醒中查看商品名稱、購買連結與價格。若有行情資料，還可查看各平台行情及不同通關方式的預估損益。", "ดูชื่อสินค้า ลิงก์ซื้อ และราคาใน JW Resale Alerts หากมีข้อมูลตลาด จะดูราคาแต่ละแพลตฟอร์มและกำไรขาดทุนโดยประมาณตามวิธีผ่านพิธีการศุลกากรได้", "JWリセール通知で商品名、購入リンク、価格を確認できます。相場データがある商品は、プラットフォーム別の相場と通関方法別の推定損益も表示します。"],
   "소프트웨어 및 애플리케이션": [
     "Software and Applications",
     "软件与应用",

@@ -28,9 +28,9 @@ const details: Record<string, string[]> = {
   ],
   "resale-price-search": [
     t("해외 상품 시세 검색"),
-    t("해외 리셀 중개사이트에 올라온 상품 가격을 한곳에서 비교합니다."),
-    t("구매 비용 비교"),
-    t("표시 가격에 환율과 배송비를 반영해 실제 구매 비용을 비교합니다.")
+    t("해외 리셀 중개사이트의 상품 가격을 비교하고, 환율과 배송비를 반영한 구매 비용을 확인합니다."),
+    t("안드로이드 상품 알림"),
+    t("JW 리셀 알람에서 상품명, 구매 링크와 가격을 확인합니다. 시세 정보가 있는 상품은 플랫폼별 시세와 통관 방식별 예상손익도 볼 수 있습니다.")
   ],
   "youtube-automation": [
     t("영상 편집"),
@@ -79,10 +79,12 @@ const details: Record<string, string[]> = {
 interface Props { project: Project }
 const { project } = Astro.props;
 const isCompanion = project.id === 'ai-companion';
-const backSection = project.id === 'holdem-trainer' ? 'software' : project.id === 'ai-reply-scheduler' || isCompanion ? 'automation' : undefined;
+const isResale = project.id === 'resale-price-search';
+const backSection = project.id === 'holdem-trainer' ? 'software' : project.id === 'ai-reply-scheduler' || isCompanion ? 'automation' : isResale ? 'commerce' : undefined;
 const [firstTitle, firstBody, secondTitle, secondBody] = details[project.id] ?? [];
 ---
 <BaseLayout title={t(project.name)} description={t(project.description)}>
+  {isResale && <link rel="stylesheet" href="/resale-price-search/media/project-hero.css" />}
   {project.id === 'card-pack-inventory' ? (
     <>
       <section class="isolate overflow-hidden bg-linear-to-r from-navy-950 via-navy-950 to-blue-950 text-white">
@@ -132,18 +134,33 @@ const [firstTitle, firstBody, secondTitle, secondBody] = details[project.id] ?? 
     eyebrow={t(project.businessArea)}
     title={t(project.name)}
     subtitle={t(project.description)}
-    theme={isCompanion ? 'companion' : project.id === 'holdem-trainer' ? 'holdem' : undefined}
+    theme={isCompanion || isResale ? 'companion' : project.id === 'holdem-trainer' ? 'holdem' : undefined}
     illustration={project.id === 'ai-reply-scheduler' ? '/images/ai-reply-messenger.webp' : undefined}
     backLink={backSection ? { href: href(`/projects/#${backSection}`), label: t("← 프로젝트 목록") } : undefined}
   >
     <Fragment slot="artwork">
       {project.id === 'holdem-trainer' && <HoldemArtwork />}
       {isCompanion && <img src="/images/ai-companion/portrait-cutout.webp" alt="" width="1075" height="720" class="h-auto w-full" fetchpriority="high" />}
+      {isResale && (
+        <div class="resale-art">
+          <div class="resale-quote resale-quote-back"></div>
+          <div class="resale-quote">
+            <span class="resale-check">✓</span>
+            <div class="resale-bars"><span></span><span></span><span></span></div>
+            <div class="resale-chart">{[32,56,44,75,62,91,78].map(height=><i style={`--height:${height}%`}></i>)}</div>
+          </div>
+        </div>
+      )}
     </Fragment>
     <Fragment slot="actions">
       {isCompanion && (
         <a href="/ai-companion/" class="mt-8 inline-flex items-center gap-3 rounded-lg bg-violet-700 px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-violet-800">
           {t("AI 비서 소개 사이트")} <span aria-hidden="true">→</span>
+        </a>
+      )}
+      {isResale && (
+        <a href="/resale-price-search/" class="mt-8 inline-flex items-center gap-3 rounded-lg bg-violet-700 px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-violet-800">
+          {t("JW 리셀 알람 다운로드")} <span aria-hidden="true">→</span>
         </a>
       )}
       {project.id === 'holdem-trainer' && (
