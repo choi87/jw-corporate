@@ -1,10 +1,15 @@
+---
+const appName = '홀덤 트레이너';
+const storeSearch = `onestore://common/search/${encodeURIComponent(appName)}`;
+const storeWeb = 'https://m.onestore.co.kr/mobilepoc/main/main.omp';
+---
 <!doctype html>
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101812" />
-    <meta name="description" content="홀덤 상황에서 다음 행동을 선택하고, 선택지별 기대값과 해설을 비교하는 교육용 앱입니다." />
+    <meta name="description" content="홀덤 상황에서 다음 행동을 선택하고, 선택지별 기대값(EV)과 해설을 비교하는 안드로이드 교육용 앱입니다. 연습 방법과 원스토어 설치 안내를 확인하세요." />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href="https://jwcorp.net/holdem-trainer/" />
     <title>홀덤 트레이너 | 주식회사 제이더블유</title>
@@ -20,7 +25,11 @@
           <h1>홀덤 트레이너</h1>
           <p class="lead">다음 수를 읽고,<br /><em>선택의 이유를 배웁니다.</em></p>
           <p class="intro">포지션과 스택, 팟 크기, 상대의 행동을 읽고 다음 수를 고르세요. 선택지별 기대값(EV)과 해설을 비교하며 홀덤 의사결정을 연습하는 교육용 앱입니다.</p>
-          <a class="cta" href="#practice">학습 방법 보기 <span aria-hidden="true">↓</span></a>
+          <div class="actions">
+            <a class="cta" href={storeSearch}>원스토어에서 앱 찾기 <span aria-hidden="true">↗</span></a>
+            <a class="secondary" href="#practice">학습 방법 보기 <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="install-hint">안드로이드용 · <a href="#download">다운로드 및 설치 안내</a></p>
         </div>
         <figure class="example">
           <figcaption>프리플랍 상황 예시 <span>홀덤 · 6인 테이블</span></figcaption>
@@ -38,12 +47,33 @@
       <section id="practice" class="practice">
         <div class="wrap">
           <h2>한 문제를 푸는 세 단계</h2>
+          <p class="section-intro">텍사스 홀덤에서 내 차례가 왔을 때의 판단을 연습합니다. 카드를 먼저 보고 답을 고르기보다, 누가 먼저 행동했는지와 내가 추가로 낼 금액을 함께 확인해 보세요.</p>
           <ol>
-            <li><h3>상황 읽기</h3><p>테이블 인원, 포지션, 스택, 팟 크기와 상대의 이전 행동을 확인합니다.</p></li>
-            <li><h3>다음 행동 고르기</h3><p>폴드·콜·레이즈 등 가능한 선택지에서 내가 취할 행동을 고릅니다.</p></li>
-            <li><h3>기대값과 해설 비교</h3><p>선택지별 EV와 해설을 보고, 어떤 조건에서 판단이 달라지는지 살펴봅니다.</p></li>
+            <li><h3>상황 읽기</h3><p>테이블 인원과 내 포지션을 확인합니다. 남은 스택과 이미 팟에 들어간 금액을 구분한 뒤, 누가 먼저 레이즈했고 그 크기가 얼마였는지 살펴봅니다.</p></li>
+            <li><h3>다음 행동 고르기</h3><p>문제에 표시된 행동 중 하나를 고릅니다. 콜이라면 추가로 내야 할 금액을 확인하고, 레이즈라면 제시된 크기가 남은 스택에 비해 얼마나 큰지 비교합니다.</p></li>
+            <li><h3>기대값과 해설 비교</h3><p>선택 후 행동별 EV와 해설을 비교합니다. 내 선택과 다른 선택의 EV 차이를 보고, 포지션이나 베팅 크기 중 무엇을 놓쳤는지 짚어봅니다.</p></li>
           </ol>
-          <p class="note">EV는 같은 상황에서 선택을 반복했을 때의 평균적인 손익을 나타냅니다. 앱은 학습용이며 실제 금전 거래 기능이 없습니다.</p>
+          <p class="note">BB는 빅블라인드를 기준으로 베팅 크기와 스택을 표시하는 단위입니다. 위 테이블은 학습 흐름을 설명하기 위한 예시입니다.</p>
+        </div>
+      </section>
+      <section class="wrap detail" aria-labelledby="ev-heading">
+        <h2 id="ev-heading">기대값(EV)은 어떻게 읽나요?</h2>
+        <p>기대값은 같은 조건에서 같은 행동을 반복한다고 가정했을 때의 평균 손익입니다. 예를 들어 절반의 확률로 6 BB를 얻고 나머지 절반의 확률로 4 BB를 잃는 단순한 상황의 기대값은 +1 BB입니다. 한 번의 결과는 달라질 수 있고, 전략 비교는 같은 가정에서 계산한 값끼리 해야 합니다.</p>
+        <h3>예시 테이블에서 확인할 숫자</h3>
+        <p>버튼이 2.5 BB로 오픈했고 내가 빅블라인드 1 BB를 이미 냈다면, 콜에 필요한 추가 금액은 1.5 BB입니다. 표의 현재 팟 4 BB에는 기존 블라인드와 버튼이 낸 금액이 들어 있습니다. 실제 선택을 비교할 때는 이 비용과 함께 상대가 어떤 카드로 레이즈할지, 이후 베팅에서 누가 먼저 행동할지도 고려합니다.</p>
+        <h3>오답을 복습하는 방법</h3>
+        <p>해설을 읽고 판단을 바꾼 조건을 한 가지 골라 보세요. 같은 카드라도 내 포지션이 바뀌거나 상대의 레이즈가 커지면 어떤 점을 다시 계산해야 하는지 생각해 보면, 비슷한 상황에서 판단 기준을 세울 수 있습니다.</p>
+        <p>홀덤 트레이너는 학습용 앱이며 실제 금전 거래 기능이 없습니다.</p>
+      </section>
+      <section id="download" class="practice">
+        <div class="wrap">
+          <h2>홀덤 트레이너 다운로드</h2>
+          <p class="section-intro">안드로이드 기기에서 원스토어를 열고 ‘홀덤 트레이너’를 검색한 뒤, 상품 상세 페이지에서 설치를 진행하세요. PC에서 보고 있다면 안드로이드 기기에서 같은 이름으로 검색하면 됩니다.</p>
+          <div class="actions">
+            <a class="cta" href={storeSearch}>원스토어에서 앱 찾기 <span aria-hidden="true">↗</span></a>
+            <a class="secondary" href={storeWeb}>원스토어 웹사이트 <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="note">원스토어 앱이 열리지 않으면 웹사이트에서 원스토어 설치 안내를 확인할 수 있습니다.</p>
         </div>
       </section>
     </main>
@@ -68,6 +98,14 @@
   .intro { max-width: 34em; margin: 22px 0; color: #cbd0bf; }
   .cta { display: inline-flex; gap: 1rem; align-items: center; color: #192014; background: #e4c875; border-radius: 7px; padding: 11px 19px; font-weight: 850; }
   .cta:hover { background: #f8de93; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .secondary { display: inline-flex; gap: .6rem; align-items: center; border: 1px solid currentColor; border-radius: 7px; padding: 10px 16px; font-weight: 700; }
+  .secondary:hover, .install-hint a { text-decoration: underline; }
+  .install-hint { color: #cbd0bf; font-size: .875rem; }
+  .section-intro, .detail p { max-width: 64ch; }
+  .detail { padding-block: clamp(36px, 6vw, 76px); }
+  .detail p { color: #cbd0bf; }
+  .detail h3 { margin-top: 24px; }
   .example { min-width: 0; margin: 0; padding: 16px; background: #1e2920; border: 1px solid #58694f; border-radius: 24px; box-shadow: 0 20px 48px #0005; }
   figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 0 4px 12px; font-weight: 800; }
   figcaption span { color: #cbd0bf; font-weight: 500; font-size: .82rem; }
