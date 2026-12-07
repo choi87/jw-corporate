@@ -9,6 +9,7 @@ import ProjectDetail from '../projects/[id].astro';
 import Business from '../business.astro';
 import Contact from '../contact.astro';
 import Privacy from '../privacy.astro';
+import Admin from '../admin.astro';
 import { languages, sections } from '../../data/locales';
 import { publicProjects, type Project } from '../../data/projects';
 
@@ -24,7 +25,7 @@ export function getStaticPaths() {
   ]);
 }
 
-const pages = { company: Company, sustainability: Sustainability, investors: Investors, careers: Careers, projects: Projects, business: Business, contact: Contact, privacy: Privacy };
+const pages = { company: Company, sustainability: Sustainability, investors: Investors, careers: Careers, projects: Projects, business: Business, contact: Contact, privacy: Privacy, admin: Admin };
 const { section, project } = Astro.props;
 const Page = section ? pages[section] : Home;
 ---

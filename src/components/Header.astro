@@ -1,12 +1,19 @@
 ---
 import { company } from '../config/company';
-import { languages, languagePath, pageLocale, sections } from '../data/locales';
+import { languages, languagePath, pageLocale } from '../data/locales';
 
 const { code: locale, path, href, t } = pageLocale(Astro.url.pathname);
 const current = path.split('/')[1];
-const labels = ['기업정보', '지속가능경영', '투자정보', '인재채용', '프로젝트', '사업영역', '찾아오시는 길', '개인정보처리방침', '메뉴'].map(t);
+const menuLabel = t('메뉴');
 const brand = t(company.legalName);
-const nav = sections.slice(0, 5).map((item, index) => ({ item, label: labels[index] }));
+const nav = [
+  ['company', '기업정보'],
+  ['sustainability', '지속가능경영'],
+  ['investors', '투자정보'],
+  ['careers', '인재채용'],
+  ['projects', '프로젝트'],
+  ['admin', '관리자'],
+].map(([item, label]) => ({ item, label: t(label) }));
 ---
 <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-md">
   <div class="container-jw flex min-h-18 max-sm:w-[calc(100%-2rem)] items-center justify-between gap-2 sm:gap-6">
@@ -15,7 +22,7 @@ const nav = sections.slice(0, 5).map((item, index) => ({ item, label: labels[ind
       <span class="truncate text-[clamp(1.0625rem,5vw,1.375rem)] leading-tight font-black tracking-tight" translate="no">{brand}</span>
     </a>
     <div class="flex shrink-0 items-center gap-1 sm:gap-3">
-      <nav aria-label={labels[8]} class="hidden items-center gap-4 lg:flex">
+      <nav aria-label={menuLabel} class="hidden items-center gap-4 lg:flex">
         {nav.map(({ item, label }) => <a href={href(`/${item}/`)} aria-current={item === current ? 'page' : undefined} class="whitespace-nowrap text-sm font-bold text-muted hover:text-blue-700">{label}</a>)}
       </nav>
       <details class="relative z-10">
@@ -27,8 +34,8 @@ const nav = sections.slice(0, 5).map((item, index) => ({ item, label: labels[ind
         </div>
       </details>
       <details class="relative lg:hidden">
-        <summary aria-label={labels[8]} class="flex min-h-11 cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-md border border-line px-2 text-xs font-semibold marker:hidden [&::-webkit-details-marker]:hidden"><span class="hidden min-[380px]:inline">{labels[8]}</span><span aria-hidden="true">☰</span></summary>
-        <nav aria-label={labels[8]} class="absolute right-0 top-full mt-2 w-52 rounded-xl border border-line bg-white p-3 shadow-xl">
+        <summary aria-label={menuLabel} class="flex min-h-11 cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-md border border-line px-2 text-xs font-semibold marker:hidden [&::-webkit-details-marker]:hidden"><span class="hidden min-[380px]:inline">{menuLabel}</span><span aria-hidden="true">☰</span></summary>
+        <nav aria-label={menuLabel} class="absolute right-0 top-full mt-2 w-52 rounded-xl border border-line bg-white p-3 shadow-xl">
           {nav.map(({ item, label }) => <a href={href(`/${item}/`)} aria-current={item === current ? 'page' : undefined} class="block rounded-md px-3 py-2.5 text-sm font-semibold hover:bg-surface">{label}</a>)}
         </nav>
       </details>

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pageLocale } from '../data/locales';
+
+const { t } = pageLocale(Astro.url.pathname);
+const dashboardUrl = 'https://holdem-server-admin-56yqhect7q-uc.a.run.app';
+---
+<BaseLayout title={t('관리자')}>
+  <section class="container-jw py-14 md:py-20">
+    <h1 class="text-4xl font-extrabold tracking-tight text-navy-950 md:text-5xl">{t('관리자')}</h1>
+    <a href={dashboardUrl} class="mt-8 inline-flex w-fit items-center rounded-lg border border-line px-6 py-3 text-sm font-bold text-navy-950 transition hover:bg-surface">{t('홀덤 관리 사이트 접속')} <span class="ml-2" aria-hidden="true">→</span></a>
+  </section>
+</BaseLayout>
