@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "include": [
+    "/admin", "/admin/*",
+    "/en/admin", "/en/admin/*",
+    "/zh-cn/admin", "/zh-cn/admin/*",
+    "/zh-tw/admin", "/zh-tw/admin/*",
+    "/th/admin", "/th/admin/*",
+    "/ja/admin", "/ja/admin/*"
+  ],
+  "exclude": []
+}
