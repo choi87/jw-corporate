@@ -33,7 +33,7 @@ const updatedAt = '2026년 12월 15일';
     .draft strong{color:#774000}
     .table-wrap{overflow-x:auto;margin-bottom:16px}
     table{border-collapse:collapse;width:100%;min-width:0;word-break:keep-all;overflow-wrap:anywhere;font-size:.9rem;text-align:left}
-    table.kv{min-width:0}table.kv th{width:6.5em;word-break:keep-all}table.kv td{overflow-wrap:anywhere}
+    table:not(.kv) th:first-child{width:6em}table.kv{min-width:0}table.kv th{width:6.5em;word-break:keep-all}table.kv td{overflow-wrap:anywhere}
     th,td{padding:10px 12px;border:1px solid #e5ddec;vertical-align:top}th{background:#f2ecfa}
     a{color:#5d3293;text-decoration:underline;text-underline-offset:3px}
     a:focus-visible{outline:3px solid #0a96ef;outline-offset:3px}
@@ -70,7 +70,8 @@ const updatedAt = '2026년 12월 15일';
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">보관</th></tr></thead>
           <tbody>
-            <tr><td>카카오톡 알림</td><td>대화방 이름, 보낸 사람 이름, 메시지 내용, 수신 시각</td><td>대화방별 최근 80건</td></tr>
+            <tr><td>카카오톡 알림</td><td>대화방 이름, 보낸 사람 이름, 메시지 내용, 수신 시각</td><td>대화 기록은 대화방별 최근 80건. 아래의 추출·승인 목록에는 별도 사본이 남습니다.</td></tr>
+            <tr><td>추출·승인 목록</td><td>호칭·페르소나 추출에 쓰는 메시지와 보낸 사람 이름, 승인 대기 답장, 대화 요약</td><td>추출 수신함 최대 500건, 추출 표본은 추출 항목당 최대 2,000건, 처리가 끝난 승인 항목은 최근 100건 범위. 그 밖에는 이용자가 지우기 전까지</td></tr>
             <tr><td>대화방 정보</td><td>대화방 이름·종류·인원수, 확인한 경우 참여자 목록</td><td>이용자가 지우기 전까지</td></tr>
             <tr><td>이용자가 만든 설정</td><td>응답 대상·규칙, 답장 지침, 페르소나, 호칭, 말투 학습 자료, 피해야 할 답변 예시, 예약 내용. 대화에서 가져온 문장이 포함될 수 있습니다.</td><td>이용자가 지우기 전까지</td></tr>
             <tr><td>앱 기록</td><td>처리 단계와 결과 기록(일부 메시지 내용이 포함될 수 있음), 답장 통계</td><td>실행 기록은 최근 100줄, 마지막 기록 후 7일이 지나면 삭제. 통계는 이용자가 지우기 전까지</td></tr>
@@ -113,6 +114,7 @@ const updatedAt = '2026년 12월 15일';
             <tr><td>포인트 충전</td><td>원스토어 구매 토큰과 구매 번호, 상품, 수량, 지급 포인트, 지급·환불 시각</td></tr>
           </tbody>
         </table></div>
+        <p>광고·분석용 쿠키나 추적 도구는 사용하지 않습니다. 다만 위 기기 식별값은 앱 실행 시 자동으로 전송됩니다.</p>
         <p>설치 확인을 위해 기기의 하드웨어 인증서를 서버로 보내 검증하며, 인증서는 저장하지 않습니다. 회사 서버 프로그램은 IP 주소를 따로 저장하지 않으나, 서버를 운영하는 Cloudflare는 통신 처리를 위해 IP 주소 등 접속정보를 처리합니다.</p>
       </section>
 
