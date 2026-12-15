@@ -1,0 +1,149 @@
+---
+import '../../styles/global.css';
+import { company, contact } from '../../config/company';
+const updatedAt = '2026년 12월 15일';
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="주식회사 제이더블유 톡메이트 앱의 개인정보 처리방침 검토 초안입니다. 알림 접근, 접근성, AI 응답, 예약전송 및 추천 포인트 기능을 설명합니다." />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#180c30" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://jwcorp.net/talkmate/privacy/" />
+    <title>톡메이트 개인정보처리방침 (검토 초안) | 주식회사 제이더블유</title>
+  </head>
+  <body class="privacy-app">
+    <header class="app-header">
+      <div class="wrap">
+        <a class="brand" href="/talkmate/" aria-label="톡메이트 소개로 돌아가기">Talkmate</a>
+        <a href="/" class="company">{company.legalName}</a>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <p class="eyebrow">PRIVACY POLICY · REVIEW DRAFT</p>
+      <h1>톡메이트 개인정보처리방침</h1>
+      <p class="subtitle">톡메이트의 알림·메시지·AI 자동응답 및 추천 기능 관련 개인정보 처리 안내</p>
+      <aside class="draft" role="note" aria-label="검토 중인 문서">
+        <strong>게시 전 검토 초안 — 앱 심사 제출용 최종본이 아닙니다.</strong>
+        <p>최신 APK 및 운영 서버의 실제 데이터 처리·보관 기간·외부 AI 연동을 확인하지 못한 상태입니다.
+        사실과 다를 수 있는 내용을 확정적으로 고지하지 않기 위해 아래 미검증 항목을 구분합니다. 검증 후 고지 내용을 확정하고 이 안내를 제거합니다.</p>
+      </aside>
+      <p>{company.legalName}(이하 “회사”)는 톡메이트(Talkmate, 이하 “앱”)의 서비스 제공 과정에서 개인정보를 보호하기 위해 아래 내용을 안내합니다.
+      본 문서는 회사의 일반 홈페이지용 개인정보처리방침과 별개로 톡메이트 앱에 적용하기 위해 준비한 초안입니다.</p>
+
+      <section><h2>1. 처리 목적 및 주요 기능</h2>
+        <p>앱은 이용자가 지정한 메시지 수신 대상과 규칙에 따라 자동응답을 생성하고, 메시지 예약전송 및 전송 결과 관리를 지원하는 용도로 개발되었습니다.
+        기능 설정·사용자 지침·대화 맥락은 선택한 응답 기능을 실행하는 데 이용될 수 있습니다.
+        또한 추천 링크 및 미션·포인트 관련 기능의 사용 시 추천 코드와 요청 식별정보가 처리될 수 있습니다.</p>
+      </section>
+      <section><h2>2. 기능별로 접근하거나 처리할 수 있는 정보</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">기능</th><th scope="col">관련 정보</th><th scope="col">목적</th></tr></thead>
+          <tbody>
+            <tr><td>알림 기반 자동응답</td><td>발신 앱, 발신자 표시명, 알림 제목·본문, 수신 시각</td><td>응답 대상 및 내용 파악</td></tr>
+            <tr><td>메시지·예약 관리</td><td>대화방 표시정보, 메시지, 응답 규칙, 예약 내용·시각</td><td>답변 생성과 예약 실행</td></tr>
+            <tr><td>AI 응답</td><td>이용자 지침·설정, 응답에 필요한 메시지와 대화 맥락</td><td>AI 답변 생성</td></tr>
+            <tr><td>접근성 서비스</td><td>기능 실행에 필요한 화면 텍스트 및 UI 요소</td><td>지원하는 화면에서 사용자 요청에 따른 자동화</td></tr>
+            <tr><td>추천·미션·포인트</td><td>추천 코드, 요청 식별값, 포인트 상태 및 활동 기록</td><td>추천 처리와 보상 중복 방지</td></tr>
+            <tr><td>문의 대응</td><td>문의자 연락처 및 문의에 기재한 내용</td><td>문의 처리 및 분쟁 대응</td></tr>
+          </tbody>
+        </table></div>
+        <p>여기에 적은 것은 기능상 접근·처리 가능성이 확인된 정보의 범위이며, 모든 항목을 회사 서버가 수집하거나 저장한다는 의미는 아닙니다.
+        처리의 정확한 위치(기기 내/회사 서버/외부 사업자), 저장 항목 및 보유 기간은 APK·서버 검증 후 확정해야 합니다.</p>
+      </section>
+      <section><h2>3. 알림 접근과 금융·결제 알림</h2>
+        <p>이용자가 Android의 알림 접근 권한을 허용하면 운영체제 특성상 지정된 메신저 외 다른 앱의 알림에도 접근할 수 있습니다.
+        해당 알림에는 은행·결제사의 거래 알림이나 개인적인 메시지가 포함될 수 있습니다.
+        단순히 권한을 허용했다는 사실과 이러한 정보를 회사가 서버에 수집·저장한다는 것은 다릅니다.</p>
+        <p>금융·결제 알림을 실제로 인식·분석·저장·전송하는지, 처리 항목이 금액·거래 시각·상호명·계좌 관련 정보 중 어디까지인지,
+        목적 및 보유 기간이 무엇인지는 앱의 실제 동작을 확인한 후 확정하여 안내해야 합니다.</p>
+      </section>
+      <section><h2>4. 접근성 권한</h2>
+        <p>앱은 일부 화면 인식·메시지 전송 기능을 위해 Android 접근성 서비스 권한을 사용할 수 있습니다.
+        접근성 서비스는 화면 텍스트나 버튼 등 사용자 인터페이스 정보를 확인할 수 있으므로 사용 목적과 범위를 권한 설정 전에 앱에서 별도로 설명해야 합니다.
+        권한은 Android 설정에서 철회할 수 있으며, 철회 시 관련 기능이 제한됩니다.</p>
+      </section>
+      <section><h2>5. 로컬 AI와 온라인 AI</h2>
+        <p>개발 문서상 로컬 AI(Gemma 계열 모델) 및 온라인 AI 엔진 선택 기능이 있습니다.
+        로컬 모드에서는 기기 내에서 응답을 생성하도록 설계되어 있고, 온라인 모드를 이용하면 선택한 외부 AI 제공자에게
+        메시지·지침 등 생성에 필요한 내용이 전송될 가능성이 있습니다.</p>
+        <p><strong>미확정:</strong> 최신 APK의 실제 외부 전송 여부, 이용 가능한 AI 제공자명,
+        전송 항목, AI 업체의 저장·재학습 정책, 처리위탁 또는 제3자 제공 여부, 국외 이전 사항.</p>
+      </section>
+      <section><h2>6. 결제 및 포인트</h2>
+        <p>개발 기록과 웹사이트에서 추천 코드·미션 및 포인트 지급 기능을 확인했습니다.
+        반면 앱에서 유료 구매가 실제 지원되는지, 카드정보나 결제식별정보를 누가 처리하는지,
+        결제사업자와 회사가 각자 어떤 정보를 보유하는지는 확인 전입니다.</p>
+        <p>결제 기능이 운영되는 경우 실제 사업자·처리 항목·보관 근거 및 기간을 확인하여 본 방침에 반영합니다.
+        현재 문구는 회사가 카드번호를 직접 수집한다거나 수집하지 않는다고 단정하지 않습니다.</p>
+      </section>
+      <section><h2>7. 대화 상대방의 정보</h2>
+        <p>자동응답 기능에는 톡메이트를 직접 설치하지 않은 상대방의 표시명이나 메시지가 포함될 수 있습니다.
+        상대방의 개인정보를 앱 외부의 AI 서비스 또는 서버에 전송하는 기능을 사용하는 경우, 적법한 처리 근거 및 필요한 보호조치를 확인해야 합니다.
+        다른 메신저의 서비스 약관과 관계 법령도 준수해야 합니다.</p>
+      </section>
+      <section><h2>8. 보유 기간 및 파기</h2>
+        <p>회사와 기기에 각각 저장되는 데이터의 범위 및 보관 기간은 아직 확정되지 않았습니다.
+        일반적으로 처리 목적이 달성되거나 법정 보존기간이 끝나면 개인정보를 삭제해야 합니다.
+        관련 법령상 보존 의무가 있는 거래 기록은 그 법정 기간 동안 별도로 보존할 수 있습니다.</p>
+        <p><strong>확정 필요:</strong> 알림·대화 이력, 응답 설정·페르소나, 미션·추천인 기록, 포인트 거래기록,
+        결제·고객지원 데이터의 실제 저장 위치·보유 기간·삭제 방법 및 백업 잔존 기간.</p>
+      </section>
+      <section><h2>9. 제3자 제공·위탁·국외 이전</h2>
+        <p>제3자 제공, 외부 AI API 및 클라우드 서비스의 개인정보 처리위탁과 국외 이전에 해당하는 사항은
+        실제 사업자와 서버 설정 확인 후 관계 법령에 따라 사업자명·연락처·처리 목적·항목·보유 기간·국가 등을 고지해야 합니다.
+        현재 검증되지 않은 사업자를 수탁사나 제3자 제공받는 자로 확정하여 적지 않습니다.</p>
+      </section>
+      <section><h2>10. 안전성 확보조치</h2>
+        <p>회사는 앱에서 처리하는 개인정보를 보호하기 위하여 최소 권한, 저장정보 보호, 전송 보안,
+        접근통제 및 침해사고 대응 등 실제 운영 환경에 적합한 조치를 시행해야 합니다.
+        구체적인 암호화·보관 정책은 최신 구현 및 서버 검증 후 기재합니다.</p>
+      </section>
+      <section><h2>11. 이용자의 권리와 권한 철회</h2>
+        <p>이용자는 법령상 허용되는 범위에서 개인정보의 열람·정정·삭제·처리정지 등을 요청할 수 있습니다.
+        Android 시스템 설정에서 알림 접근과 접근성 권한을 철회할 수 있고, 앱에서 자동응답을 비활성화할 수 있습니다.
+        서버 저장 정보·계정·포인트의 삭제는 실제 운영 구조와 법정 보존의무를 확인하여 절차를 안내해야 합니다.</p>
+      </section>
+      <section><h2>12. 문의처 및 변경</h2>
+        <p>개인정보 관련 문의는 {company.legalName}의 공식 연락처를 통해 접수할 수 있습니다.
+          {contact.hasPhone && <> 전화: <a href={'tel:' + company.phone}>{company.phone}</a>.</>}
+          {contact.hasEmail && <> 이메일: <a href={'mailto:' + company.email}>{company.email}</a>.</>}
+        </p>
+        <p><strong>확정 필요:</strong> 개인정보 보호책임자 또는 담당부서, 실제 개인정보 문의 이메일(있는 경우),
+        처리방침 시행일 및 변경 이력.</p>
+      </section>
+      <p class="footnote">문서 작성·검토일: {updatedAt} · 상태: 검토 초안 · 정식 시행일: 미정</p>
+    </main>
+    <footer class="app-footer"><div class="wrap"><a href="/talkmate/">톡메이트 소개</a><a href="/privacy/">기업 홈페이지 개인정보처리방침</a><span>{company.legalName}</span></div></footer>
+  </body>
+</html>
+<style>
+  :global(html){scroll-behavior:smooth}
+  :global(body.privacy-app){margin:0;background:#faf9fc;color:#261b37;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.85}
+  .wrap{max-width:900px;margin:auto;padding:0 22px}
+  .app-header{background:#180c30;color:#fff}
+  .app-header .wrap{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .app-header a{color:inherit;text-decoration:none}.brand{font-size:1.45rem;font-weight:800}.company{font-size:.85rem}
+  main{padding-top:48px!important;padding-bottom:64px!important}
+  .eyebrow{color:#7752b0;font-weight:800;letter-spacing:.12em;font-size:.8rem}
+  h1{font-size:clamp(1.8rem,5vw,2.8rem);color:#180c30;line-height:1.3;margin:12px 0 16px;font-weight:800}
+  .subtitle{font-size:1rem;color:#675876;margin-bottom:30px}
+  section{background:#fff;border:1px solid #e9e1f2;border-radius:14px;padding:24px;margin:18px 0}
+  h2{font-size:1.13rem;line-height:1.5;font-weight:800;color:#2b1644;margin:0 0 12px}
+  p{margin:0 0 12px}p:last-child{margin-bottom:0}
+  .draft{background:#fff1d6;border:2px solid #bd7612;border-radius:14px;padding:20px;margin:28px 0}
+  .draft strong{color:#774000}
+  .table-wrap{overflow-x:auto;margin-bottom:16px}
+  table{border-collapse:collapse;width:100%;min-width:600px;font-size:.9rem;text-align:left}
+  th,td{padding:10px 12px;border:1px solid #e5ddec;vertical-align:top}th{background:#f2ecfa}
+  a{color:#5d3293;text-decoration:underline;text-underline-offset:3px}
+  a:focus-visible{outline:3px solid #0a96ef;outline-offset:3px}
+  .footnote{color:#65536f;font-size:.87rem;margin:26px 0 0}
+  .app-footer{background:#180c30;color:white;padding:22px 0}
+  .app-footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:.83rem}
+  .app-footer a{color:#fff}
+  @media(max-width:540px){.company{font-size:.75rem}section{padding:18px}.app-header .wrap{min-height:64px}}
+</style>
