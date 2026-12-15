@@ -117,6 +117,8 @@
 .sword-footer { border-top: 1px solid var(--line); }
 .footer-inner { min-height: 85px; }
 .publisher { color: var(--muted); font-size: .84rem; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+.footer-links a { color: var(--muted); font-size: .84rem; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 800px) {
   .sword-shell { width: calc(100% - 40px); }
