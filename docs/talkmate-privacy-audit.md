@@ -13,7 +13,7 @@
 | 메시지 저장 | `RoomStore` 방별 80건, `LogStore` 100줄·7일 | 보완 | 2항 |
 | 기기 백업 | manifest `allowBackup=true`, API 키·추천 설정만 제외 | 보완 | 2항 |
 | AI 외부 전송 | `OnlineReplyClient`·`OnlineProtocol`: OpenAI/Gemini/Claude로 메시지(모아 받은 것 포함)와 지침 전송. 사용자 API 키, 회사 서버 미경유 | 보완 | 5항 |
-| 서버 통신 | 앱 시작 시 `p2p-ui.js`가 추천 상태 확인·지갑 생성. `ledger.mjs` 테이블: wallets, listings, trades, referral_devices, base_grants, promo_missions, promo_rewards, purchases | 보완(시작 시 접속 고지·동의 검토) | 6항 |
+| 서버 통신 | 앱 시작 시 `p2p-ui.js`가 추천 상태 확인·지갑 생성·잔액/목록 조회(“항목 공유” 설정과 무관). 내 항목 등록은 “항목 공유” ON(기본 OFF)일 때만. `ledger.mjs` 테이블: wallets, listings, trades, referral_devices, base_grants, promo_missions, promo_rewards, purchases | 보완(시작 시 접속 고지·동의 검토) | 6항 |
 | P2P | SDP(IP 주소 포함)를 거래 동안 보관, Google STUN 사용 | 보완 | 7항 |
 | 결제정보 | 원스토어 IAP. 서버는 구매 토큰·번호·상품·수량·포인트·시각만 저장 | 적합(고지 기준) | 8항. 실제 결제 미검증 |
 | 국외 이전 | Cloudflare Workers/Durable Objects, 저장 지역 미지정 | 처리위탁·보관으로 판단(법률 확인 권장) | 9항 |
