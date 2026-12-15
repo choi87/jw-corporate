@@ -1,0 +1,183 @@
+---
+import '../../styles/global.css';
+import '../../styles/sword-enhancement.css';
+import { languages, languagePath } from '../../data/locales';
+
+const title = '전설의 무기';
+const description = '리듬에 맞춰 검을 벼리고, 강화와 합성으로 키워 결투에 나서는 판타지 게임. 게임 화면과 검 도감, 다운로드 정보를 확인하세요.';
+const route = '/projects/legendary-weapons/';
+const site = import.meta.env.PUBLIC_SITE_URL || 'https://jwcorp.net';
+const artwork = '/images/sword-enhancement/';
+const chapters = [
+  ['forge', '대장간'],
+  ['armory', '검 도감'],
+  ['screenshots', '게임 화면'],
+];
+const steps = [
+  { title: '제작', text: '재료를 배합하고, 박자에 맞춰 두드려 검 한 자루를 완성하세요.' },
+  { title: '강화·합성', text: '만든 검을 강화하고 합성하며 다음 결투에 가져갈 검을 키우세요.' },
+  { title: '대전·수집', text: '지형과 상대에 맞춰 검을 골라 겨루고, 새로 발견한 검을 도감에 기록하세요.' },
+];
+const blades = [
+  { id: 'iron', name: '철검', description: '차분한 금속빛과 단단한 실루엣의 검. 강화 단계에 따라 칼날과 장식이 달라집니다.' },
+  { id: 'flame', name: '화염검', description: '뜨거운 불꽃이 칼날을 감싸고, 펼쳐진 날개처럼 검의 윤곽을 밝힙니다.' },
+  { id: 'frost', name: '서리검', description: '날을 타고 자란 얼음 결정이 검의 끝에서 푸른빛을 냅니다.' },
+];
+const screenshots = [
+  { file: 'screen-forge', caption: '대장간', alt: '대장장이 옆에 무기 만들기, 검 합성, 검 분해, 검 강화 메뉴가 보이는 게임 화면' },
+  { file: 'screen-fusion', caption: '검 합성', alt: '모루 위에 주검과 재료 검을 올려두고 가방을 열어 본 게임 화면' },
+  { file: 'screen-fishing', caption: '낚시터', alt: '달빛 아래서 낚싯대를 드리우고 어획물 가방을 펼친 게임 화면' },
+];
+const platforms = [
+  { name: 'Android', device: '스마트폰·태블릿', url: import.meta.env.PUBLIC_SWORD_ANDROID_DOWNLOAD_URL?.trim() },
+  { name: 'Windows', device: 'PC', url: import.meta.env.PUBLIC_SWORD_WINDOWS_DOWNLOAD_URL?.trim() },
+];
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1c120d" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(route, site).href} />
+    <meta property="og:image" content={new URL(artwork + 'forge.webp', site).href} />
+    <link rel="canonical" href={new URL(route, site).href} />
+    {languages.map(({ code, tag }) => <link rel="alternate" hreflang={tag} href={new URL(languagePath(code, route), site).href} />)}
+    <link rel="icon" href={artwork + 'icon.png'} type="image/png" />
+    <title>{title} 공식 게임 소개</title>
+  </head>
+  <body class="sword-site">
+    <a class="skip-link" href="#main">본문 바로가기</a>
+    <header class="sword-header">
+      <div class="sword-shell header-inner">
+        <a class="wordmark" href="#main"><span class="brand-mark" aria-hidden="true">✦</span> {title}</a>
+        <nav aria-label={title + ' 소개 메뉴'}>
+          {chapters.map(([id, label]) => <a href={'#' + id}>{label}</a>)}
+        </nav>
+        <a class="sword-button primary header-download" href="#download">다운로드 <span aria-hidden="true">↓</span></a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="sword-hero" aria-labelledby="sword-title">
+        <img class="hero-backdrop" src={artwork + 'forge.webp'} width="1902" height="827" alt="" fetchpriority="high" />
+        <div class="sword-shell hero-layout">
+          <div class="hero-copy">
+            <p class="eyeline"><span aria-hidden="true"></span> 리듬 제작 RPG</p>
+            <h1 id="sword-title">전설의 <span>무기</span></h1>
+            <p class="hero-tagline">첫 망치질부터, 나만의 명검까지.</p>
+            <p class="hero-description">불을 지피고 박자에 맞춰 검을 벼리세요.<br class="desktop-break" /> 직접 만든 한 자루가 대장간 너머의 모험을 엽니다.</p>
+            <div class="sword-actions">
+              <a class="sword-button primary" href="#download">게임 다운로드 <span aria-hidden="true">↓</span></a>
+              <a class="sword-button secondary" href="#forge">게임 알아보기 <span aria-hidden="true">↘</span></a>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="forge-ring"></div>
+            <img src={artwork + 'flame.webp'} width="512" height="512" alt="" fetchpriority="high" />
+          </div>
+        </div>
+      </section>
+      <section id="forge" class="sword-section forge-section" aria-labelledby="forge-heading">
+        <div class="sword-shell">
+          <div class="forge-story">
+            <div>
+              <p class="eyeline">대장간</p>
+              <h2 id="forge-heading">쇳덩이가 검이 되는 순간.</h2>
+              <p class="section-copy">배합부터 단조, 열처리, 연마와 조립까지. 망치질의 박자와 공정마다 쌓은 점수가 검의 성능에 반영됩니다.</p>
+            </div>
+            <figure class="blacksmith-art">
+              <img src={artwork + 'blacksmith.webp'} width="800" height="450" alt="화로 옆 모루에서 검을 두드리는 대장장이" loading="lazy" />
+            </figure>
+          </div>
+          <ol class="forge-steps">
+            {steps.map((step) => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}
+          </ol>
+        </div>
+      </section>
+      <section id="armory" class="sword-section armory-section" aria-labelledby="armory-heading">
+        <div class="sword-shell">
+          <p class="eyeline">검 도감</p>
+          <h2 id="armory-heading">한 자루씩 채워 가는 도감.</h2>
+          <p class="section-copy">검을 골라 강화된 모습과 서로 다른 칼날의 개성을 살펴보세요.</p>
+          <fieldset class="armory-picker">
+            <legend class="sr-only">살펴볼 검 선택</legend>
+            <div class="blade-options">
+              {blades.map((blade) => (
+                <label class="blade-option">
+                  <input type="radio" name="blade" value={blade.id} checked={blade.id === 'flame'} />
+                  <span>{blade.name}</span>
+                </label>
+              ))}
+            </div>
+            {blades.map((blade) => (
+              <article class="blade-panel" data-blade={blade.id}>
+                <div class="blade-image"><img src={artwork + blade.id + '.webp'} width="512" height="512" alt={blade.name + ' 강화 모습'} loading="lazy" /></div>
+                <div class="blade-copy"><h3>{blade.name}</h3><p>{blade.description}</p></div>
+              </article>
+            ))}
+          </fieldset>
+        </div>
+      </section>
+      <section id="adventure" class="sword-section world-section" aria-labelledby="world-heading">
+        <div class="sword-shell">
+          <p class="eyeline">모험</p>
+          <h2 id="world-heading">검을 들고 마을 밖으로.</h2>
+          <div class="world-grid">
+            <article class="world-card">
+              <div class="world-art"><img src={artwork + 'journey.webp'} width="880" height="495" alt="숲속 모닥불에서 이야기를 나누는 여행자들" loading="lazy" /></div>
+              <div><h3>마을에서 보내는 시간</h3><p>낚시를 즐기고 시장에서 물건을 사고팔며, 다음 제작과 모험을 준비하세요.</p></div>
+            </article>
+            <article class="world-card">
+              <div class="world-art dragon-art"><img src={artwork + 'dragon.webp'} width="640" height="423" alt="붉은 날개를 펼친 드래곤" loading="lazy" /></div>
+              <div><h3>결투와 드래곤 사냥</h3><p>상대와 지형에 맞춰 검을 골라 결투에 나서고, 성장시킨 검으로 드래곤에게 도전하세요.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="screenshots" class="sword-section screenshots-section" aria-labelledby="screenshots-heading">
+        <div class="sword-shell">
+          <p class="eyeline">게임 화면</p>
+          <h2 id="screenshots-heading">대장간과 마을 미리 보기.</h2>
+          <div class="screenshots-grid">
+            {screenshots.map((shot) => (
+              <figure>
+                <img src={artwork + shot.file + '.webp'} width="1280" height="720" alt={shot.alt} loading="lazy" />
+                <figcaption>{shot.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="download" class="sword-section download-section" aria-labelledby="download-heading">
+        <div class="sword-shell">
+          <p class="eyeline">다운로드</p>
+          <h2 id="download-heading">첫 번째 검을 벼려 보세요.</h2>
+          <p class="section-copy">{platforms.some(({ url }) => url) ? '사용하는 기기의 다운로드를 선택하세요.' : '공개용 설치 파일을 준비하고 있습니다.'}</p>
+          <div class="download-options">
+            {platforms.map(({ name, device, url }) => (
+              <article class="download-option">
+                <div><p>{device}</p><h3>{name}</h3></div>
+                {url ? (
+                  <a class="sword-button primary" href={url} aria-label={name + ' 다운로드'}>다운로드 <span aria-hidden="true">↓</span></a>
+                ) : (
+                  <span class="download-status">공개 준비 중</span>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="sword-footer">
+      <div class="sword-shell footer-inner">
+        <a class="wordmark" href="#main"><span class="brand-mark" aria-hidden="true">✦</span> {title}</a>
+        <p class="publisher">주식회사 제이더블유</p>
+      </div>
+    </footer>
+  </body>
+</html>

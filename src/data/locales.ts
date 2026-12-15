@@ -937,12 +937,12 @@ const messages: Record<string, readonly string[]> = {
     "แอปเพื่อฝึกตัดสินใจโดยเปรียบเทียบตัวเลือกและมูลค่าคาดหวัง (EV) ในสถานการณ์โป๊กเกอร์ ไม่มีธุรกรรมเงินจริง",
     "ポーカーの場面ごとに選択肢と期待値（EV）を比較し、意思決定を学ぶ教育用アプリです。実際の金銭取引機能はありません。"
   ],
-  "검 강화 게임": [
-    "Sword Enhancement Game",
-    "剑强化游戏",
-    "劍強化遊戲",
-    "เกมเสริมพลังดาบ",
-    "剣の強化ゲーム"
+  "전설의 무기": [
+    "Legendary Weapons",
+    "传说武器",
+    "傳說武器",
+    "อาวุธในตำนาน",
+    "伝説の武器"
   ],
   "리듬 기반 제작과 성장, 이용자 간 대전을 결합한 디지털 게임의 구조를 기획하고 있습니다.": [
     "We are planning a digital game that combines rhythm-based crafting, progression and player-versus-player battles.",

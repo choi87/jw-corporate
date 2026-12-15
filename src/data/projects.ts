@@ -23,8 +23,8 @@ export const projects: Project[] = [
     isPublic: true,
   },
   {
-    id: 'sword-enhancement-game',
-    name: '검 강화 게임',
+    id: 'legendary-weapons',
+    name: '전설의 무기',
     description: '리듬 기반 제작과 성장, 이용자 간 대전을 결합한 디지털 게임의 구조를 기획하고 있습니다.',
     businessArea: 'Digital Platforms',
     status: 'planning',

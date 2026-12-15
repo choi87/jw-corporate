@@ -8,7 +8,7 @@ import { pageLocale } from '../../data/locales';
 const { t, href } = pageLocale(Astro.url.pathname);
 
 export function getStaticPaths() {
-  return publicProjects.map((project) => ({
+  return publicProjects.filter(({ id }) => id !== 'legendary-weapons').map((project) => ({
     params: { id: project.id },
     props: { project },
   }));
@@ -45,7 +45,7 @@ const details: Record<string, string[]> = {
     t("판매와 재고"),
     t("상품 판매 화면과 상품별 재고 검색·관리 기능을 함께 제공합니다.")
   ],
-  "sword-enhancement-game": [
+  "legendary-weapons": [
     t("제작과 강화"),
     t("리듬 미니게임으로 검을 만들고, 강화와 합성으로 성장시키는 구조를 기획하고 있습니다."),
     t("대전과 수집"),

@@ -1,0 +1,149 @@
+.sword-site {
+  --coal: #1c120d;
+  --walnut: #271912;
+  --panel: #302016;
+  --copper: #eca972;
+  --ember: #f6ae71;
+  --cream: #fbefe0;
+  --muted: #dcc2ad;
+  --line: #ac775245;
+  color-scheme: dark;
+  background: var(--coal);
+  color: var(--cream);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.sword-site ::selection { color: var(--coal); background: var(--ember); }
+.sword-site :focus-visible { outline: 2px solid #ffbc7f; outline-offset: 4px; }
+.sword-site h1, .sword-site h2, .sword-site h3 { text-wrap: balance; }
+.sword-site section[id] { scroll-margin-top: 7rem; }
+.sword-shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.skip-link { position: fixed; left: 1rem; top: 1rem; z-index: 5; padding: .75rem; background: var(--coal); transform: translateY(-150%); }
+.skip-link:focus { transform: translateY(0); }
+
+.sword-header { position: sticky; top: 0; z-index: 3; background: #1c120df5; border-bottom: 1px solid var(--line); }
+.header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; min-height: 66px; }
+.wordmark { display: inline-flex; align-items: center; flex: none; gap: .65rem; font-size: 1.1rem; font-weight: 850; letter-spacing: -.035em; }
+.brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #a46842; border-radius: 7px; background: #352116; color: var(--copper); }
+.sword-header nav { display: flex; gap: clamp(1.25rem, 4vw, 2.6rem); }
+.sword-header nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .88rem; font-weight: 650; white-space: nowrap; }
+.sword-header .wordmark:hover, .sword-header nav a:hover { color: var(--ember); }
+
+.sword-hero { isolation: isolate; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: #2c1b11; }
+.hero-backdrop, .sword-hero::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-backdrop { z-index: -2; object-fit: cover; object-position: 54% center; opacity: .72; }
+.sword-hero::before {
+  content: '';
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #1a110ef7 2%, #1a110ee8 30%, #1a110e4d 72%, #1a110e59),
+    linear-gradient(0deg, #22140ef5, transparent 35%, transparent 80%, #1c120d55);
+}
+.hero-layout { display: grid; grid-template-columns: 1fr 1.12fr; align-items: center; min-height: clamp(520px, 47vw, 670px); }
+.hero-copy { z-index: 1; padding-block: 3.5rem; }
+.eyeline { display: flex; align-items: center; gap: .62rem; color: var(--copper); font-size: .84rem; font-weight: 780; letter-spacing: .12em; }
+.eyeline span { width: 8px; height: 8px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 14px #ff8a40bf; }
+.hero-copy h1 { margin: .65rem 0 1rem; font-size: clamp(3.5rem, 7.25vw, 6.3rem); line-height: 1.04; font-weight: 900; letter-spacing: -.095em; }
+.hero-copy h1 span { color: #f3b57d; }
+.hero-tagline { margin-top: 1.65rem; font-size: clamp(1.22rem, 2.35vw, 1.9rem); font-weight: 760; letter-spacing: -.055em; }
+.hero-description, .section-copy { color: var(--muted); font-size: 1.02rem; line-height: 1.8; }
+.hero-description { margin-top: .85rem; }
+.sword-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.85rem; }
+.sword-button { display: inline-flex; align-items: center; gap: .75rem; justify-content: center; min-height: 48px; padding: .65rem 1.05rem; border: 1px solid transparent; border-radius: 7px; font-size: .88rem; font-weight: 790; transition: background-color .18s, border-color .18s; }
+.sword-button.primary { color: #27150d; background: var(--ember); }
+.sword-button.primary:hover { background: #ffc998; }
+.sword-button.secondary { color: var(--cream); background: #26180edb; border-color: #bd8055aa; }
+.sword-button.secondary:hover { background: #4c2e1e; border-color: var(--ember); }
+.sword-button.header-download { min-height: 42px; white-space: nowrap; }
+.hero-visual { display: grid; position: relative; place-items: center; }
+.hero-visual img { position: relative; width: min(100%, 535px); height: auto; filter: drop-shadow(0 0 32px #ff6b3c55) drop-shadow(0 15px 22px #21100aab); }
+.forge-ring { position: absolute; width: 73%; max-width: 422px; aspect-ratio: 1; border: 1px solid #d5925894; border-radius: 50%; background: radial-gradient(circle, #d7662640, #52201030 60%, transparent 73%); box-shadow: 0 0 38px #fd75301a, inset 0 0 40px #f57a3126; }
+.forge-ring::after { content: ''; position: absolute; inset: 5%; border: 1px dashed #f1a07355; border-radius: inherit; }
+
+.sword-section { padding-block: clamp(3.75rem, 7vw, 7rem); }
+.sword-section h2 { margin-top: .65rem; font-size: clamp(2rem, 4vw, 3.3rem); font-weight: 820; line-height: 1.18; letter-spacing: -.065em; }
+.section-copy { max-width: 560px; margin-top: 1.15rem; }
+.forge-section { background: var(--walnut); }
+.forge-story { display: grid; align-items: center; grid-template-columns: .86fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
+.blacksmith-art { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
+.blacksmith-art img { width: 100%; height: auto; }
+.forge-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 0; margin-top: 2rem; list-style: none; }
+.forge-steps li { min-width: 0; padding: 1.35rem; border: 1px solid var(--line); border-top-color: #a36b46; border-radius: 9px; background: #322118; }
+.sword-section h3 { font-size: 1.22rem; font-weight: 770; letter-spacing: -.045em; }
+.forge-steps p, .blade-copy p, .world-card p { margin-top: .55rem; color: var(--muted); line-height: 1.7; }
+
+.armory-section { border-block: 1px solid var(--line); background: #21150f; }
+.armory-picker { min-inline-size: 0; margin-top: 1.6rem; }
+.blade-options { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .85rem; }
+.blade-option { position: relative; display: inline-flex; cursor: pointer; }
+.blade-option input { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0; }
+.blade-option span { display: grid; place-items: center; min-height: 44px; min-width: 80px; padding: .45rem .8rem; border: 1px solid #8a5e45; border-radius: 7px; color: var(--muted); font-size: .88rem; font-weight: 750; }
+.blade-option:hover span { border-color: var(--copper); }
+.blade-option input:checked + span { color: #28170e; background: var(--ember); border-color: var(--ember); }
+.blade-option input:focus-visible + span { outline: 2px solid var(--ember); outline-offset: 3px; }
+.blade-panel { display: none; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.armory-picker:has([value="iron"]:checked) [data-blade="iron"],
+.armory-picker:has([value="flame"]:checked) [data-blade="flame"],
+.armory-picker:has([value="frost"]:checked) [data-blade="frost"] { display: grid; }
+.blade-image { display: grid; place-items: center; background: radial-gradient(ellipse, #734829, #2e1c13 66%); }
+[data-blade="frost"] .blade-image { background: radial-gradient(ellipse, #37545a, #2e1c13 69%); }
+.blade-image img { width: min(100%, 340px); height: auto; }
+.blade-copy { padding: clamp(1.2rem, 5vw, 3rem); }
+.blade-copy h3 { color: var(--cream); font-size: clamp(1.45rem, 3vw, 2rem); }
+.blade-copy p { max-width: 30ch; }
+
+.world-section { background: var(--walnut); }
+.world-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 1.85rem; }
+.world-card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.world-card > div:last-child { padding: 1.4rem; }
+.world-art { aspect-ratio: 16 / 9; }
+.world-art img { width: 100%; height: 100%; object-fit: cover; }
+.dragon-art { background: radial-gradient(ellipse at 54% 58%, #6e3f26, #291a13 70%); }
+.dragon-art img { object-fit: contain; }
+.screenshots-section { background: var(--coal); border-top: 1px solid var(--line); }
+.screenshots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.85rem; }
+.screenshots-grid figure { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.screenshots-grid img { width: 100%; height: auto; }
+.screenshots-grid figcaption { padding: .75rem 1rem; font-size: .9rem; font-weight: 720; }
+.download-section {
+  background: linear-gradient(90deg, #291910f5, #2a190cbb), url('/images/sword-enhancement/forge.webp') center 53% / cover;
+  border-top: 1px solid var(--line);
+}
+.download-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.6rem; }
+.download-option { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 98px; padding: 1rem 1.15rem; border: 1px solid #ac775271; border-radius: 9px; background: #291a13ef; }
+.download-option p { margin-bottom: .15rem; color: var(--muted); font-size: .84rem; }
+.download-status { color: var(--copper); font-size: .87rem; font-weight: 700; text-align: right; }
+.sword-footer { border-top: 1px solid var(--line); }
+.footer-inner { min-height: 85px; }
+.publisher { color: var(--muted); font-size: .84rem; }
+
+@media (max-width: 800px) {
+  .sword-shell { width: calc(100% - 40px); }
+  .hero-layout { grid-template-columns: 1fr 1fr; }
+  .desktop-break { display: none; }
+  .forge-story { gap: 1.6rem; }
+}
+
+@media (max-width: 620px) {
+  .sword-shell { width: calc(100% - 32px); }
+  .header-inner { display: grid; grid-template-columns: 1fr auto; gap: 0 .75rem; padding-top: .45rem; }
+  .sword-header nav { grid-area: 2 / 1 / 3 / -1; gap: 1.25rem; }
+  .sword-header nav a { min-width: 44px; }
+  .hero-layout { grid-template-columns: 1fr; }
+  .hero-copy { padding-block: 2.6rem .35rem; }
+  .hero-copy h1 { font-size: clamp(3.25rem, 12vw, 5.1rem); }
+  .hero-visual { margin-top: -.35rem; }
+  .hero-visual img { width: min(82%, 342px); }
+  .forge-ring { width: min(68%, 290px); }
+  .hero-backdrop { object-position: 35% bottom; }
+  .sword-hero::before { background: linear-gradient(180deg, #1a110ef7, #1a110eb8 46%, #22140e3d 76%, #22140e); }
+  .forge-story, .forge-steps, .world-grid, .screenshots-grid, .download-options { grid-template-columns: 1fr; }
+  .blade-panel { grid-template-columns: 1fr; }
+  .blade-image img { width: min(100%, 260px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.sword-site) { scroll-behavior: auto; }
+  .sword-button { transition: none; }
+}
