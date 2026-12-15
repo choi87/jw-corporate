@@ -8,7 +8,7 @@ const updatedAt = '2026년 12월 15일';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="주식회사 제이더블유 톡메이트 앱의 개인정보 처리방침 검토 초안입니다. 알림 접근, 접근성, AI 응답, 예약전송 및 추천 포인트 기능을 설명합니다." />
+    <meta name="description" content="주식회사 제이더블유 톡메이트 앱의 개인정보 처리방침 검토 초안입니다. 알림 접근, 접근성, AI 응답, 서버 저장 정보와 결제를 설명합니다." />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#180c30" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -25,13 +25,15 @@ const updatedAt = '2026년 12월 15일';
     .eyebrow{color:#7752b0;font-weight:800;letter-spacing:.12em;font-size:.8rem}
     h1{font-size:clamp(1.8rem,5vw,2.8rem);color:#180c30;line-height:1.3;margin:12px 0 16px;font-weight:800}
     .subtitle{font-size:1rem;color:#675876;margin-bottom:30px}
+    ul{margin:0 0 12px;padding-left:20px;list-style:disc}
     section{background:#fff;border:1px solid #e9e1f2;border-radius:14px;padding:24px;margin:18px 0}
     h2{font-size:1.13rem;line-height:1.5;font-weight:800;color:#2b1644;margin:0 0 12px}
     p{margin:0 0 12px}p:last-child{margin-bottom:0}
     .draft{background:#fff1d6;border:2px solid #bd7612;border-radius:14px;padding:20px;margin:28px 0}
     .draft strong{color:#774000}
     .table-wrap{overflow-x:auto;margin-bottom:16px}
-    table{border-collapse:collapse;width:100%;min-width:600px;font-size:.9rem;text-align:left}
+    table{border-collapse:collapse;width:100%;min-width:0;word-break:keep-all;overflow-wrap:anywhere;font-size:.9rem;text-align:left}
+    table.kv{min-width:0}table.kv th{width:6.5em;word-break:keep-all}table.kv td{overflow-wrap:anywhere}
     th,td{padding:10px 12px;border:1px solid #e5ddec;vertical-align:top}th{background:#f2ecfa}
     a{color:#5d3293;text-decoration:underline;text-underline-offset:3px}
     a:focus-visible{outline:3px solid #0a96ef;outline-offset:3px}
@@ -52,97 +54,130 @@ const updatedAt = '2026년 12월 15일';
     <main class="wrap" id="main">
       <p class="eyebrow">PRIVACY POLICY · REVIEW DRAFT</p>
       <h1>톡메이트 개인정보처리방침</h1>
-      <p class="subtitle">톡메이트의 알림·메시지·AI 자동응답 및 추천 기능 관련 개인정보 처리 안내</p>
+      <p class="subtitle">원스토어 배포용 톡메이트 Android 앱(패키지 net.jwcorp.talkmate, 버전 2.0.113) 기준</p>
       <aside class="draft" role="note" aria-label="검토 중인 문서">
-        <strong>게시 전 검토 초안 — 앱 심사 제출용 최종본이 아닙니다.</strong>
-        <p>최신 APK 및 운영 서버의 실제 데이터 처리·보관 기간·외부 AI 연동을 확인하지 못한 상태입니다.
-        사실과 다를 수 있는 내용을 확정적으로 고지하지 않기 위해 아래 미검증 항목을 구분합니다. 검증 후 고지 내용을 확정하고 이 안내를 제거합니다.</p>
+        <strong>게시 전 검토 초안입니다. 아직 확정된 방침이 아닙니다.</strong>
+        <p>앱과 서버의 동작은 소스코드와 배포 파일을 확인해 적었습니다. 서버 기록의 보유기간과 삭제 처리, 만 14세 미만 이용, 개인정보 보호책임자 지정, 시행일은 확정되지 않았습니다.</p>
       </aside>
-      <p>{company.legalName}(이하 “회사”)는 톡메이트(Talkmate, 이하 “앱”)의 서비스 제공 과정에서 개인정보를 보호하기 위해 아래 내용을 안내합니다.
-      본 문서는 회사의 일반 홈페이지용 개인정보처리방침과 별개로 톡메이트 앱에 적용하기 위해 준비한 초안입니다.</p>
+      <p>{company.legalName}(이하 “회사”)는 톡메이트(이하 “앱”)에서 처리하는 정보를 아래와 같이 안내합니다. 이 방침은 회사 홈페이지의 개인정보처리방침과 별개로 앱에 적용합니다.</p>
+      <p><strong>요약:</strong> 대화 내용과 설정은 이용자의 휴대전화에 저장되며 회사 서버로 보내지 않습니다. 이용자가 온라인 AI를 선택하면 메시지가 해당 AI 사업자에게 직접 전송됩니다. 회사 서버는 포인트·추천·공유·결제 확인에 필요한 정보만 저장합니다. 앱에는 광고·이용분석·오류수집 SDK가 없습니다.</p>
 
-      <section><h2>1. 처리 목적 및 주요 기능</h2>
-        <p>앱은 이용자가 지정한 메시지 수신 대상과 규칙에 따라 자동응답을 생성하고, 메시지 예약전송 및 전송 결과 관리를 지원하는 용도로 개발되었습니다.
-        기능 설정·사용자 지침·대화 맥락은 선택한 응답 기능을 실행하는 데 이용될 수 있습니다.
-        또한 추천 링크 및 미션·포인트 관련 기능의 사용 시 추천 코드와 요청 식별정보가 처리될 수 있습니다.</p>
+      <section><h2>1. 처리 목적</h2>
+        <p>카카오톡 메시지에 대한 AI 답장 작성과 전송, 예약 전송, 스크립트 공유(P2P), 포인트 지급·사용·충전과 환불 반영, 추천·홍보 보상의 중복 방지, 문의 대응.</p>
       </section>
-      <section><h2>2. 기능별로 접근하거나 처리할 수 있는 정보</h2>
+
+      <section><h2>2. 휴대전화 안에서 처리·저장하는 정보 (회사 서버로 보내지 않음)</h2>
         <div class="table-wrap"><table>
-          <thead><tr><th scope="col">기능</th><th scope="col">관련 정보</th><th scope="col">목적</th></tr></thead>
+          <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">보관</th></tr></thead>
           <tbody>
-            <tr><td>알림 기반 자동응답</td><td>발신 앱, 발신자 표시명, 알림 제목·본문, 수신 시각</td><td>응답 대상 및 내용 파악</td></tr>
-            <tr><td>메시지·예약 관리</td><td>대화방 표시정보, 메시지, 응답 규칙, 예약 내용·시각</td><td>답변 생성과 예약 실행</td></tr>
-            <tr><td>AI 응답</td><td>이용자 지침·설정, 응답에 필요한 메시지와 대화 맥락</td><td>AI 답변 생성</td></tr>
-            <tr><td>접근성 서비스</td><td>기능 실행에 필요한 화면 텍스트 및 UI 요소</td><td>지원하는 화면에서 사용자 요청에 따른 자동화</td></tr>
-            <tr><td>추천·미션·포인트</td><td>추천 코드, 요청 식별값, 포인트 상태 및 활동 기록</td><td>추천 처리와 보상 중복 방지</td></tr>
-            <tr><td>문의 대응</td><td>문의자 연락처 및 문의에 기재한 내용</td><td>문의 처리 및 분쟁 대응</td></tr>
+            <tr><td>카카오톡 알림</td><td>대화방 이름, 보낸 사람 이름, 메시지 내용, 수신 시각</td><td>대화방별 최근 80건</td></tr>
+            <tr><td>대화방 정보</td><td>대화방 이름·종류·인원수, 확인한 경우 참여자 목록</td><td>이용자가 지우기 전까지</td></tr>
+            <tr><td>이용자가 만든 설정</td><td>응답 대상·규칙, 답장 지침, 페르소나, 호칭, 말투 학습 자료, 피해야 할 답변 예시, 예약 내용. 대화에서 가져온 문장이 포함될 수 있습니다.</td><td>이용자가 지우기 전까지</td></tr>
+            <tr><td>앱 기록</td><td>처리 단계와 결과 기록(일부 메시지 내용이 포함될 수 있음), 답장 통계</td><td>실행 기록은 최근 100줄, 마지막 기록 후 7일이 지나면 삭제. 통계는 이용자가 지우기 전까지</td></tr>
+            <tr><td>온라인 AI API 키</td><td>이용자가 직접 입력한 키</td><td>기기에서 암호화하여 저장. 앱에서 삭제 가능</td></tr>
           </tbody>
         </table></div>
-        <p>여기에 적은 것은 기능상 접근·처리 가능성이 확인된 정보의 범위이며, 모든 항목을 회사 서버가 수집하거나 저장한다는 의미는 아닙니다.
-        처리의 정확한 위치(기기 내/회사 서버/외부 사업자), 저장 항목 및 보유 기간은 APK·서버 검증 후 확정해야 합니다.</p>
+        <p><strong>기기 백업:</strong> Android의 백업 또는 기기 이전 기능을 켠 경우, 위 저장 정보(API 키와 추천 설정 제외)가 이용자의 Google 계정 백업이나 새 기기로 복사될 수 있습니다. 백업은 Android 설정에서 끄거나 삭제할 수 있습니다.</p>
       </section>
-      <section><h2>3. 알림 접근과 금융·결제 알림</h2>
-        <p>이용자가 Android의 알림 접근 권한을 허용하면 운영체제 특성상 지정된 메신저 외 다른 앱의 알림에도 접근할 수 있습니다.
-        해당 알림에는 은행·결제사의 거래 알림이나 개인적인 메시지가 포함될 수 있습니다.
-        단순히 권한을 허용했다는 사실과 이러한 정보를 회사가 서버에 수집·저장한다는 것은 다릅니다.</p>
-        <p>금융·결제 알림을 실제로 인식·분석·저장·전송하는지, 처리 항목이 금액·거래 시각·상호명·계좌 관련 정보 중 어디까지인지,
-        목적 및 보유 기간이 무엇인지는 앱의 실제 동작을 확인한 후 확정하여 안내해야 합니다.</p>
+
+      <section><h2>3. 알림 접근 권한</h2>
+        <p>알림 접근을 허용하면 Android는 모든 앱의 알림을 톡메이트에 전달할 수 있습니다. 톡메이트는 그중 <strong>카카오톡 알림만 처리</strong>하며, 은행·카드 앱이나 문자 등 다른 앱의 알림은 내용을 읽지 않고 바로 버립니다.</p>
+        <p>다만 <strong>카카오톡으로 오는 알림톡·채널 메시지(결제, 입출금, 인증번호 안내 등)는 다른 카카오톡 메시지와 똑같이</strong> 2항에 따라 저장될 수 있습니다. 앱은 여기서 금액이나 계좌 같은 금융정보를 따로 뽑아내지 않습니다. 온라인 AI를 사용하는 중 해당 대화방이 자동응답 대상이면 그 내용도 AI 사업자에게 전송될 수 있습니다.</p>
       </section>
-      <section><h2>4. 접근성 권한</h2>
-        <p>앱은 일부 화면 인식·메시지 전송 기능을 위해 Android 접근성 서비스 권한을 사용할 수 있습니다.
-        접근성 서비스는 화면 텍스트나 버튼 등 사용자 인터페이스 정보를 확인할 수 있으므로 사용 목적과 범위를 권한 설정 전에 앱에서 별도로 설명해야 합니다.
-        권한은 Android 설정에서 철회할 수 있으며, 철회 시 관련 기능이 제한됩니다.</p>
+
+      <section><h2>4. 접근성 서비스</h2>
+        <p>접근성 서비스는 <strong>카카오톡 화면에만</strong> 동작합니다. 대화방 목록·이름·참여자 확인, 대화방 검색, 메시지 입력과 전송 버튼 조작에 사용합니다. 사용자가 Android 설정에서 직접 허용한 경우에만 작동하며, 철회하면 화면을 이용한 전송과 확인 기능이 중단됩니다.</p>
       </section>
-      <section><h2>5. 로컬 AI와 온라인 AI</h2>
-        <p>개발 문서상 로컬 AI(Gemma 계열 모델) 및 온라인 AI 엔진 선택 기능이 있습니다.
-        로컬 모드에서는 기기 내에서 응답을 생성하도록 설계되어 있고, 온라인 모드를 이용하면 선택한 외부 AI 제공자에게
-        메시지·지침 등 생성에 필요한 내용이 전송될 가능성이 있습니다.</p>
-        <p><strong>미확정:</strong> 최신 APK의 실제 외부 전송 여부, 이용 가능한 AI 제공자명,
-        전송 항목, AI 업체의 저장·재학습 정책, 처리위탁 또는 제3자 제공 여부, 국외 이전 사항.</p>
+
+      <section><h2>5. AI 답장 생성</h2>
+        <p><strong>기기 AI(Gemma, Qwen):</strong> 휴대전화 안에서 답장을 만들며 대화 내용을 외부로 보내지 않습니다. 모델 파일은 Hugging Face에서 내려받으며, 이때 IP 주소 등 접속정보가 Hugging Face에 전달됩니다.</p>
+        <p><strong>온라인 AI(선택):</strong> 이용자가 서비스와 모델을 고르고 자신의 API 키를 저장한 경우에만 작동합니다. 휴대전화에서 AI 사업자에게 직접 보내며 회사 서버를 거치지 않습니다.</p>
+        <ul>
+          <li>보내는 정보: 답장할 메시지 내용(모아 받은 여러 메시지 포함), 대화 유형, 페르소나·말투·답장 지침·스크립트, 피해야 할 답변 예시, 예약 메시지의 호칭. 이 안에 상대방이나 제3자의 정보가 들어 있을 수 있습니다.</li>
+          <li>받는 곳: 이용자가 선택한 OpenAI, Google(Gemini), Anthropic(Claude) 중 한 곳 (모두 미국 사업자)</li>
+          <li>시점·방법: 답장을 만들 때마다 암호화 통신(HTTPS)</li>
+          <li>보관·이용: 이용자의 API 계정에 적용되는 각 사업자의 약관과 방침에 따릅니다. <a href="https://openai.com/policies/privacy-policy/">OpenAI</a> · <a href="https://policies.google.com/privacy">Google</a> · <a href="https://www.anthropic.com/legal/privacy">Anthropic</a></li>
+          <li>거부 방법: 온라인 AI를 선택하지 않거나 기기 AI로 바꾸면 전송되지 않습니다. 기기 AI 기능은 그대로 사용할 수 있습니다.</li>
+        </ul>
       </section>
-      <section><h2>6. 결제 및 포인트</h2>
-        <p>개발 기록과 웹사이트에서 추천 코드·미션 및 포인트 지급 기능을 확인했습니다.
-        반면 앱에서 유료 구매가 실제 지원되는지, 카드정보나 결제식별정보를 누가 처리하는지,
-        결제사업자와 회사가 각자 어떤 정보를 보유하는지는 확인 전입니다.</p>
-        <p>결제 기능이 운영되는 경우 실제 사업자·처리 항목·보관 근거 및 기간을 확인하여 본 방침에 반영합니다.
-        현재 문구는 회사가 카드번호를 직접 수집한다거나 수집하지 않는다고 단정하지 않습니다.</p>
+
+      <section><h2>6. 회사 서버가 저장하는 정보</h2>
+        <p>앱은 <strong>실행하면 공유·포인트 화면을 열지 않아도 회사 서버에 접속</strong>해 기기 식별값으로 추천 등록 여부를 확인하고 지갑을 만듭니다. 서버는 아래 정보를 저장합니다. 이름·전화번호·이메일·대화 내용은 받지 않습니다.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">기능</th><th scope="col">저장 항목</th></tr></thead>
+          <tbody>
+            <tr><td>지갑·포인트</td><td>임의 지갑 번호, 인증키의 해시값, 잔액</td></tr>
+            <tr><td>추천·가입 보상</td><td>기기 식별값(Android ID를 해시 처리한 값), 추천 코드, 추천한 지갑, 지급 여부</td></tr>
+            <tr><td>카카오톡 홍보 미션</td><td>미션 식별값, 생성·지급 시각, 관련 지갑, 지급 포인트</td></tr>
+            <tr><td>스크립트 공유·거래</td><td>공유 이름·설명, 파일 해시와 크기, 가격, 거래 상대 지갑, 사용 포인트, 거래 상태</td></tr>
+            <tr><td>포인트 충전</td><td>원스토어 구매 토큰과 구매 번호, 상품, 수량, 지급 포인트, 지급·환불 시각</td></tr>
+          </tbody>
+        </table></div>
+        <p>설치 확인을 위해 기기의 하드웨어 인증서를 서버로 보내 검증하며, 인증서는 저장하지 않습니다. 회사 서버 프로그램은 IP 주소를 따로 저장하지 않으나, 서버를 운영하는 Cloudflare는 통신 처리를 위해 IP 주소 등 접속정보를 처리합니다.</p>
       </section>
-      <section><h2>7. 대화 상대방의 정보</h2>
-        <p>자동응답 기능에는 톡메이트를 직접 설치하지 않은 상대방의 표시명이나 메시지가 포함될 수 있습니다.
-        상대방의 개인정보를 앱 외부의 AI 서비스 또는 서버에 전송하는 기능을 사용하는 경우, 적법한 처리 근거 및 필요한 보호조치를 확인해야 합니다.
-        다른 메신저의 서비스 약관과 관계 법령도 준수해야 합니다.</p>
+
+      <section><h2>7. 기기 간 직접 전송(P2P)</h2>
+        <p>공유 스크립트 파일은 회사 서버에 올라가지 않고 두 기기 사이에서 직접 전송됩니다. 파일에는 지침, 키워드 규칙, 피해야 할 답변 예시 등 공유자가 넣은 내용이 담기므로 개인정보를 넣지 마세요. 연결 과정에서 <strong>상대 기기가 내 IP 주소를 알 수 있고</strong>, 연결 주소 확인을 위해 Google의 STUN 서버(stun.l.google.com)에 접속합니다. 연결 정보는 회사 서버에 잠시 저장되며 거래가 완료·취소·만료되면 지웁니다. 공유 이름과 설명은 다른 이용자에게 보입니다.</p>
       </section>
-      <section><h2>8. 보유 기간 및 파기</h2>
-        <p>회사와 기기에 각각 저장되는 데이터의 범위 및 보관 기간은 아직 확정되지 않았습니다.
-        일반적으로 처리 목적이 달성되거나 법정 보존기간이 끝나면 개인정보를 삭제해야 합니다.
-        관련 법령상 보존 의무가 있는 거래 기록은 그 법정 기간 동안 별도로 보존할 수 있습니다.</p>
-        <p><strong>확정 필요:</strong> 알림·대화 이력, 응답 설정·페르소나, 미션·추천인 기록, 포인트 거래기록,
-        결제·고객지원 데이터의 실제 저장 위치·보유 기간·삭제 방법 및 백업 잔존 기간.</p>
+
+      <section><h2>8. 결제</h2>
+        <p>포인트 충전 결제는 원스토어가 처리합니다. 회사는 카드번호나 계좌번호를 받지 않으며, 구매 확인과 중복 지급 방지, 환불 반영에 필요한 6항의 구매 정보만 저장합니다. 결제 과정의 개인정보는 원스토어의 개인정보처리방침에 따릅니다.</p>
       </section>
-      <section><h2>9. 제3자 제공·위탁·국외 이전</h2>
-        <p>제3자 제공, 외부 AI API 및 클라우드 서비스의 개인정보 처리위탁과 국외 이전에 해당하는 사항은
-        실제 사업자와 서버 설정 확인 후 관계 법령에 따라 사업자명·연락처·처리 목적·항목·보유 기간·국가 등을 고지해야 합니다.
-        현재 검증되지 않은 사업자를 수탁사나 제3자 제공받는 자로 확정하여 적지 않습니다.</p>
+
+      <section><h2>9. 처리위탁 및 개인정보의 국외 이전</h2>
+        <p>회사는 서버 운영을 아래와 같이 맡기며, 서비스 제공 계약 이행을 위한 처리위탁·보관에 해당한다고 판단하여 이 방침에 공개합니다(개인정보 보호법 제28조의8 제1항 제3호).</p>
+        <div class="table-wrap"><table class="kv"><tbody>
+          <tr><th scope="row">받는 자</th><td>Cloudflare, Inc. (privacyquestions@cloudflare.com)</td></tr>
+          <tr><th scope="row">국가</th><td>미국 및 Cloudflare 데이터센터 소재 국가(저장 지역을 별도로 지정하지 않음)</td></tr>
+          <tr><th scope="row">이전 항목</th><td>6·7항의 서버 저장 정보와 접속정보</td></tr>
+          <tr><th scope="row">시점·방법</th><td>앱 실행 시와 공유·미션·충전 기능 사용 시 암호화 통신(HTTPS, WSS)</td></tr>
+          <tr><th scope="row">목적·보유기간</th><td>서버 운영과 저장. 11항의 보유기간까지</td></tr>
+          <tr><th scope="row">거부 방법과 영향</th><td>앱에 이전만 따로 거부하는 설정은 없습니다. 원하지 않으면 앱을 실행하지 않거나 삭제해야 합니다. 이미 저장된 정보는 15항 연락처로 삭제를 요청할 수 있습니다.</td></tr>
+        </tbody></table></div>
       </section>
-      <section><h2>10. 안전성 확보조치</h2>
-        <p>회사는 앱에서 처리하는 개인정보를 보호하기 위하여 최소 권한, 저장정보 보호, 전송 보안,
-        접근통제 및 침해사고 대응 등 실제 운영 환경에 적합한 조치를 시행해야 합니다.
-        구체적인 암호화·보관 정책은 최신 구현 및 서버 검증 후 기재합니다.</p>
+
+      <section><h2>10. 제3자 제공 및 외부 서비스</h2>
+        <p>회사는 이용자의 개인정보를 판매하거나 광고 목적으로 제공하지 않습니다. 다음은 이용자가 해당 기능을 선택할 때 휴대전화에서 외부 서비스로 직접 전달되는 경우입니다.</p>
+        <ul>
+          <li>온라인 AI 사업자: 5항</li>
+          <li>카카오: 카카오톡 공유를 사용할 때 카카오 SDK를 통해 공유 문구, 추천 링크와 앱·기기 환경정보가 전달됩니다.</li>
+          <li>원스토어: 포인트 충전 시(8항)</li>
+          <li>Google(STUN)과 공유 상대 기기: P2P 전송 시(7항)</li>
+          <li>Hugging Face: AI 모델 다운로드 시(5항)</li>
+        </ul>
+        <p>법령에 근거가 있는 요청에는 법에서 정한 범위에서 정보를 제공할 수 있습니다.</p>
       </section>
-      <section><h2>11. 이용자의 권리와 권한 철회</h2>
-        <p>이용자는 법령상 허용되는 범위에서 개인정보의 열람·정정·삭제·처리정지 등을 요청할 수 있습니다.
-        Android 시스템 설정에서 알림 접근과 접근성 권한을 철회할 수 있고, 앱에서 자동응답을 비활성화할 수 있습니다.
-        서버 저장 정보·계정·포인트의 삭제는 실제 운영 구조와 법정 보존의무를 확인하여 절차를 안내해야 합니다.</p>
+
+      <section><h2>11. 보유 기간과 파기</h2>
+        <p><strong>휴대전화:</strong> 2항의 기준에 따라 보관하며, 앱 삭제 또는 Android 설정의 ‘저장공간 삭제’로 모두 지울 수 있습니다. 앱의 초기화 메뉴는 선택한 설정만 지우고 대화 원본과 API 키는 남깁니다. 백업 사본은 2항을 따릅니다.</p>
+        <p><strong>회사 서버:</strong> 연결 정보는 거래 종료 시 지웁니다. 그 밖의 기록은 현재 자동 삭제 기능이 없어 서비스 운영 동안 보관합니다. 앱을 삭제해도 서버 기록은 지워지지 않습니다. 전자상거래법 시행령 제6조에 따라 대금결제·재화 공급 기록은 5년, 소비자 불만·분쟁처리 기록은 3년 보존합니다.</p>
+        <p><strong>확정 필요:</strong> 지갑·추천·미션·거래 기록의 보유기간과 삭제 요청 처리 방법.</p>
+        <p>보유 목적이 끝난 전자 정보는 복구할 수 없는 방법으로 삭제합니다.</p>
       </section>
-      <section><h2>12. 문의처 및 변경</h2>
-        <p>개인정보 관련 문의는 {company.legalName}의 공식 연락처를 통해 접수할 수 있습니다.
-          {contact.hasPhone && <> 전화: <a href={'tel:' + company.phone}>{company.phone}</a>.</>}
-          {contact.hasEmail && <> 이메일: <a href={'mailto:' + company.email}>{company.email}</a>.</>}
-        </p>
-        <p><strong>확정 필요:</strong> 개인정보 보호책임자 또는 담당부서, 실제 개인정보 문의 이메일(있는 경우),
-        처리방침 시행일 및 변경 이력.</p>
+
+      <section><h2>12. 대화 상대방의 정보</h2>
+        <p>앱이 처리하는 메시지에는 앱을 설치하지 않은 상대방의 이름과 말이 포함됩니다. 이용자는 필요한 대화방만 사용하고, 민감한 대화에는 자동응답과 온라인 AI를 사용하지 않는 것이 좋습니다. 상대방도 아래 연락처로 문의할 수 있습니다.</p>
       </section>
-      <p class="footnote">문서 작성·검토일: {updatedAt} · 상태: 검토 초안 · 정식 시행일: 미정</p>
+
+      <section><h2>13. 안전성 확보 조치</h2>
+        <p>API 키의 Android Keystore 암호화, 앱 전용 저장공간 사용, 외부 통신의 HTTPS 사용(P2P는 암호화된 WebRTC), 서버 지갑 인증키와 연결표의 해시 저장, 결제 정보의 원스토어 서버 확인. 휴대전화에 저장한 대화와 설정은 앱이 별도로 암호화하지 않으므로 화면 잠금을 사용해 주세요.</p>
+      </section>
+
+      <section><h2>14. 이용자의 권리</h2>
+        <p>개인정보의 열람·정정·삭제·처리정지를 요청할 수 있습니다. 휴대전화의 정보는 직접 지우거나 권한을 철회할 수 있습니다. 서버 정보는 아래 연락처로 요청해 주세요. 이름 없이 저장되므로 본인 지갑임을 확인할 수 있는 정보(추천 코드 등)가 필요할 수 있습니다. 법령상 보존해야 하는 기록은 삭제가 제한됩니다.</p>
+      </section>
+
+      <section><h2>15. 개인정보 보호책임자 및 문의</h2>
+        <p>개인정보 보호책임자: JW 대표이사 (확정 전)
+          {contact.hasPhone && <><br />전화: <a href={'tel:' + company.phone}>070-4517-0142</a></>}
+          <br />주소: {company.address}</p>
+        <p>권익 침해 상담: 개인정보침해신고센터 (국번 없이 118, <a href="https://privacy.kisa.or.kr">privacy.kisa.or.kr</a>), 개인정보분쟁조정위원회 (1833-6972, <a href="https://www.kopico.go.kr">kopico.go.kr</a>)</p>
+      </section>
+
+      <section><h2>16. 방침의 변경</h2>
+        <p>내용이 바뀌면 시행 전에 이 페이지에 알립니다. 시행일: 미정</p>
+      </section>
+      <p class="footnote">검토일: {updatedAt} · 상태: 검토 초안</p>
     </main>
     <footer class="app-footer"><div class="wrap"><a href="/talkmate/">톡메이트 소개</a><a href="/privacy/">기업 홈페이지 개인정보처리방침</a><span>{company.legalName}</span></div></footer>
   </body>
