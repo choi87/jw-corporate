@@ -1,0 +1,137 @@
+---
+import '../../../../styles/global.css';
+import '../../../../styles/sword-enhancement.css';
+import { company, contact } from '../../../../config/company';
+
+const title = 'Forge the Ultimate Weapon';
+const route = '/projects/legendary-weapons/en/terms/';
+const site = import.meta.env.PUBLIC_SITE_URL || 'https://jwcorp.net';
+const artwork = '/images/sword-enhancement/';
+const effectiveDate = 'December 16, 2026';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1c120d" />
+    <meta name="description" content="Terms of Service for the mobile game Forge the Ultimate Weapon by JW Co., Ltd." />
+    <link rel="canonical" href={new URL(route, site).href} />
+    <link rel="icon" href={artwork + 'icon.png'} type="image/png" />
+    <title>Forge the Ultimate Weapon Terms of Service | JW Co., Ltd.</title>
+    <style>
+      .policy { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5rem); max-width: 860px; line-height: 1.85; }
+      .policy .eyeline { color: var(--copper); font-weight: 800; letter-spacing: .12em; font-size: .8rem; }
+      .policy h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.3; margin: .6rem 0 1rem; font-weight: 850; }
+      .policy .lead { color: var(--muted); margin-bottom: 1.5rem; }
+      .policy section { background: var(--walnut); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem 1.5rem; margin: 1.1rem 0; }
+      .policy h2 { font-size: 1.1rem; font-weight: 800; color: var(--ember); margin: 0 0 .75rem; }
+      .policy h3 { font-size: 1rem; font-weight: 750; margin: 1rem 0 .4rem; }
+      .policy p { margin: 0 0 .75rem; }
+      .policy p:last-child, .policy ul:last-child { margin-bottom: 0; }
+      .policy ul { margin: 0 0 .75rem; padding-left: 1.25rem; list-style: disc; }
+      .policy li { margin: .2rem 0; }
+      .policy a { color: var(--copper); text-decoration: underline; text-underline-offset: 3px; }
+      .policy .table-wrap { overflow-x: auto; margin: .5rem 0 .75rem; }
+      .policy table { border-collapse: collapse; width: 100%; font-size: .9rem; text-align: left; }
+      .policy th, .policy td { padding: .6rem .75rem; border: 1px solid var(--line); vertical-align: top; }
+      .policy th { background: var(--panel); white-space: nowrap; }
+      .policy .footnote { color: var(--muted); font-size: .87rem; margin-top: 1.5rem; }
+      @media (max-width: 540px) { .policy section { padding: 1.1rem; } }
+    </style>
+  </head>
+  <body class="sword-site">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="sword-header">
+      <div class="sword-shell header-inner">
+        <a class="wordmark" href="/projects/legendary-weapons/"><span class="brand-mark" aria-hidden="true">✦</span> {title}</a>
+        <a class="publisher" href="/">JW Co., Ltd.</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1" class="sword-shell policy">
+      <p class="eyeline">TERMS OF SERVICE</p>
+      <h1>Forge the Ultimate Weapon Terms of Service</h1>
+
+      <p class="lead">These Terms govern your use of the mobile game Forge the Ultimate Weapon (the “Game”), provided by JW Co., Ltd. (the “Company”). By downloading or using the Game, you agree to these Terms. A <a href="/projects/legendary-weapons/terms/">Korean version</a> is also available.</p>
+
+      <section>
+        <h2>1. Eligibility and account</h2>
+        <ul>
+          <li>You must be at least 14 years old to use the Game.</li>
+          <li>You sign in with your Google account. You are responsible for your account and may not sell, lend or transfer it.</li>
+          <li>Personal data is handled under our <a href="/projects/legendary-weapons/en/privacy/">Privacy Policy</a>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. In-game items and currency</h2>
+        <ul>
+          <li>Items, weapons and currency in the Game (“Game Items”) are licensed to you for use within the Game; they remain the property of the Company.</li>
+          <li>Except through methods the Game itself provides, Game Items may not be exchanged for cash or other property or traded outside the Game.</li>
+          <li>Values and stats of Game Items may change for game operation or balance.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. JW Coin features (where offered)</h2>
+        <ul>
+          <li>Where the Game offers features linked to JW Coin on the Solana blockchain, you only provide the public address of a wallet you control. We never ask for your private key or recovery phrase.</li>
+          <li>Blockchain transactions cannot be reversed. We cannot recover losses caused by your own mistakes, such as entering a wrong address.</li>
+          <li>JW Coin is not an investment product, and we do not guarantee its value or price. These features may be limited or unavailable depending on law or region.</li>
+          <li>You are responsible for network fees and any costs of using your wallet.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Purchases and refunds</h2>
+        <p>Where paid items exist, payments are processed by the app store or payment provider you used to obtain the Game, and refunds follow that provider’s policy and applicable law.</p>
+      </section>
+
+      <section>
+        <h2>5. Prohibited conduct</h2>
+        <ul>
+          <li>Hacking, modified clients, macros or bots, or exploiting bugs.</li>
+          <li>Creating multiple accounts or using another person’s account for unfair gain.</li>
+          <li>Harming the game servers or other players, fraud, abuse, or any unlawful conduct.</li>
+        </ul>
+        <p>We may restrict accounts that engage in prohibited conduct and remove Game Items obtained through it.</p>
+      </section>
+
+      <section>
+        <h2>6. Changes to and suspension of the service</h2>
+        <p>We may change or temporarily suspend all or part of the Game for maintenance, updates or incidents. If we end the service, we will give notice in the Game or on this page at least 30 days in advance.</p>
+      </section>
+
+      <section>
+        <h2>7. Limitation of liability</h2>
+        <p>To the extent permitted by law, we are not liable for damage caused by events beyond our control, such as natural disasters or network failures, or by your own fault. This does not apply to damage caused by our intent or gross negligence.</p>
+      </section>
+
+      <section>
+        <h2>8. Changes to these Terms</h2>
+        <p>We will post changes on this page at least 7 days before they take effect (30 days for changes unfavorable to you). Continuing to use the Game after the effective date means you accept the changed Terms.</p>
+      </section>
+
+      <section>
+        <h2>9. Governing law and disputes</h2>
+        <p>These Terms are governed by the laws of the Republic of Korea. Please contact us first; unresolved disputes go to the court with jurisdiction under the Korean Civil Procedure Act.</p>
+      </section>
+
+      <section>
+        <h2>10. Contact</h2>
+        <p>JW Co., Ltd.
+          <br />Email: <a href="mailto:contact@jwcorp.net">contact@jwcorp.net</a>
+          {contact.hasPhone && <><br />Phone: <a href={'tel:' + company.phone}>+82 70-4517-0142</a></>}
+          <br />Address: 401-J4, 454 Gangseo-ro, Gangseo-gu, Seoul, Republic of Korea</p>
+      </section>
+      
+      <p class="footnote">Effective date: {effectiveDate}</p>
+    </main>
+    <footer class="sword-footer">
+      <div class="sword-shell footer-inner">
+        <a class="wordmark" href="/projects/legendary-weapons/"><span class="brand-mark" aria-hidden="true">✦</span> {title}</a>
+        <div class="footer-links"><a href="/projects/legendary-weapons/en/privacy/">Privacy Policy</a><a href="/projects/legendary-weapons/terms/">한국어</a><p class="publisher">JW Co., Ltd.</p></div>
+      </div>
+    </footer>
+  </body>
+</html>
